@@ -280,3 +280,7 @@ in multi-agent runs only the Verify step uses it (docs/AGENT_PROCESS.md).
 - CI (`.github/workflows/ci.yml`) runs `pip install -r requirements-dev.txt && pytest -q` on Python 3.12 directly.
 - No-Docker fallback (needs host Python): `pip install -r requirements.txt && uvicorn app.main:app --reload`
   from `backend/`, using SQLite under `backend/data/` (git-ignored).
+
+## Signal Studio
+
+Signal Studio: `POST /api/research/signal-studio`, research admin policy; bounded local CSV, no storage or network, pure evaluation in `app/research/signal_studio.py`. See docs/PRD.md.

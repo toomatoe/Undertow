@@ -8,6 +8,12 @@ never places orders, and every simulated number in it is hypothetical.
 
 > Research and education only. Nothing here is financial advice or a recommendation to trade any security.
 
+## Validation-first product direction
+
+[Product requirements document](docs/PRD.md): a local-first, beginner-accessible financial research workflow with disciplined model evaluation. The product and economic hypotheses are not yet validated.
+
+**Signal Studio** (`/signal-studio`): import a curated CSV containing a stable security ID, ticker, decision time, feature availability time, outcome time, numeric feature and realized asset/benchmark returns. Specify a chronological holdout and assumed round-trip costs. The app rejects look-ahead and duplicates, purges unresolved training outcomes, fits a small explainable baseline without a paid model API, and compares selected unseen events with the unfiltered baseline. Export the aggregate report and data fingerprint. The sample is fictional; the tool does not verify historical universe membership, corporate-action coverage or an investment edge. No orders or portfolio simulation are performed.
+
 ## Screenshots
 
 | | |

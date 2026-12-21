@@ -13,6 +13,7 @@ import httpx
 from fastapi import Depends, FastAPI, HTTPException, Path, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, StreamingResponse
+from pydantic import BaseModel, Field
 from sqlalchemy import String, cast, func, or_, select, text
 from sqlalchemy.orm import Session
 
@@ -43,6 +44,7 @@ from app.pipeline.signals import ALL_SIGNALS, FORWARD_TEST_SIGNALS, is_forward_t
 from app.pipeline.tickers import TickerUniverse
 from app.research.eventstudy import RESULTS_FILE
 from app.research.oos import OOS_RESULTS_FILE
+from app.research import signal_studio
 from app.research_jobs import MODULES, JobBusy, ResearchJobs
 from app.schemas import (
     AdminStatus,
@@ -514,6 +516,21 @@ def research_launch_policy() -> tuple[bool, str | None]:
 
 require_admin = admin_dependency(current_admin_policy)
 require_research_launch = require_admin("research")
+
+
+class StudioRequest(BaseModel):
+    csv: str = Field(min_length=1, max_length=signal_studio.MAX_BYTES)
+    holdout_start: str = Field(min_length=1, max_length=64)
+    cost_bps: float = Field(ge=0, le=1000, allow_inf_nan=False)
+
+
+@app.post("/api/research/signal-studio", dependencies=[Depends(require_research_launch)])
+def run_signal_studio(request: StudioRequest):
+    """Evaluate a bounded, local CSV without storing it or calling a model API."""
+    try:
+        return signal_studio.evaluate(request.csv, request.holdout_start, request.cost_bps)
+    except signal_studio.StudioError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
 @app.get("/api/research/jobs", response_model=ResearchJobsOut)
