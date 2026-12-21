@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import SandboxEmptyState, { IS_SANDBOX } from "@/components/SandboxEmptyState";
 
 import JournalTable from "@/components/track/JournalTable";
 import LiveVsExpected from "@/components/track/LiveVsExpected";
@@ -81,7 +82,7 @@ export default function TrackRecordPage() {
       </div>
 
       {journal.total === 0 && (
-        <section className="panel">
+        IS_SANDBOX ? <SandboxEmptyState subject="Forward journal" /> : <section className="panel">
           <h2>No signals yet</h2>
           <p className="small">
             The journal fills in automatically: every ingest cycle records new signal filings for companies with a known size, and prices are

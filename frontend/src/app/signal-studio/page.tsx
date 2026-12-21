@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import StudyEvidenceChart from "@/components/StudyEvidenceChart";
 import { api, type StudioReport, type StudioSummary } from "@/lib/api";
 import styles from "./studio.module.css";
 
@@ -29,6 +30,10 @@ export default function SignalStudio() {
   const [report, setReport] = useState<StudioReport | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const resultsRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (report) resultsRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [report]);
   function reset() { setReport(null); setError(""); }
   async function run(e: React.FormEvent) {
     e.preventDefault(); reset(); setBusy(true);
@@ -76,7 +81,7 @@ export default function SignalStudio() {
       <button className={styles.primary} type="submit" disabled={busy || !csv.trim() || !Number.isFinite(bps)}>{busy ? "Evaluating…" : "Run exploratory study"}</button>
       {error && <p role="alert" className={styles.error}>{error}</p>}
     </form>
-    {report && <section className={styles.results} aria-live="polite">
+    {report && <section ref={resultsRef} className={styles.results} aria-live="polite">
       <div className={styles.card}>
         <h2>3. Inspect results</h2>
         <p className={styles.note}>{demo ? "Fictional example. " : ""}Exploratory only; not a portfolio simulation or financial advice.</p>
@@ -84,6 +89,7 @@ export default function SignalStudio() {
         <p>{report.train_rows} training, {report.holdout_rows} holdout, {report.purged_rows} unresolved rows excluded. {report.identities} stable IDs, {report.renamed_identities} with ticker changes, {report.reused_tickers} reused ticker labels.</p>
         <button type="button" onClick={download}>Download evidence summary</button>
       </div>
+      <section className={styles.card}><StudyEvidenceChart report={report} /></section>
       <div className={styles.comparison}>
         <Metrics title="Training, selected" value={report.training_selected} />
         <Metrics title="Unseen holdout, selected" value={report.holdout_selected} />

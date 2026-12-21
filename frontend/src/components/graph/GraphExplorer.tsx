@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } fro
 
 import { api, type GraphEdgeType, type GraphResponse, type GraphSource } from "@/lib/api";
 
+import SandboxEmptyState, { IS_SANDBOX } from "@/components/SandboxEmptyState";
 import ClusterLegend from "./ClusterLegend";
 import GraphCanvas from "./GraphCanvas";
 import styles from "./graph.module.css";
@@ -293,7 +294,7 @@ export default function GraphExplorer() {
       )}
 
       {data && !error && data.nodes.length === 0 && !loading && (
-        <div className={`panel ${styles.center}`}>
+        IS_SANDBOX ? <SandboxEmptyState subject="Event graph" /> : <div className={`panel ${styles.center}`}>
           <p>No filings or news in this window{q.ticker ? ` for $${q.ticker}` : ""}.</p>
           <p className="muted small">Try a longer window{q.ticker ? " or clear the ticker filter" : ""}.</p>
         </div>

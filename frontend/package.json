@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test src/components/feed/controller.test.cjs src/components/feed/stream.test.cjs src/lib/workflow.test.cjs"
+    "test": "node --test src/components/feed/controller.test.cjs src/components/feed/stream.test.cjs src/lib/workflow.test.cjs src/lib/study-visuals.test.cjs"
   },
   "dependencies": {
     "react": "19.1.0",

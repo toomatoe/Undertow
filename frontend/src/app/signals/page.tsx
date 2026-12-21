@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import SandboxEmptyState, { IS_SANDBOX } from "@/components/SandboxEmptyState";
 import { useEffect, useState } from "react";
 
 import { useFeed } from "@/components/feed/useFeed";
@@ -67,8 +68,8 @@ export default function SignalsPage() {
         {error && <p className="error" role="alert">Could not load signals: {error}. <button className="btn" onClick={retry} disabled={loading || loadingMore}>Retry</button></p>}
         {loading && <p className="muted" role="status">Loading signals...</p>}
         {!loading && !error && items.length === 0 && (
-          <p className="empty-state">
-            No signals match yet: the poller adds them as new filings arrive on EDGAR. Filings older than the app&apos;s first run are not loaded.
+          IS_SANDBOX ? <SandboxEmptyState subject="Filing signals" /> : <p className="empty-state">
+            No signals match yet. Try changing the filters or check the ingestion status.
           </p>
         )}
         {items.map((a) => (

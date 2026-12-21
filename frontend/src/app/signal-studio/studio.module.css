@@ -16,7 +16,7 @@
 .primary {background: var(--accent); color: #071327; font-weight: 700; padding: 12px; justify-self: start}
 .note {color: var(--muted); overflow-wrap: anywhere}
 .error {color: var(--neg); font-weight: 600}
-.results {display: grid; gap: 14px}
+.results {display: grid; gap: 14px; scroll-margin-top: 80px}
 .metrics {display: grid; gap: 12px}
 .metrics div {display: grid; gap: 3px; padding-bottom: 9px; border-bottom: 1px solid var(--border)}
 .metrics dt {font-size: 12px; color: var(--muted)}

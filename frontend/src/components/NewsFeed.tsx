@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import SandboxEmptyState, { IS_SANDBOX } from "@/components/SandboxEmptyState";
 
 import ArticleCard from "@/components/ArticleCard";
 import { useFeed } from "@/components/feed/useFeed";
@@ -89,7 +90,7 @@ export default function NewsFeed() {
         )}
         {error && <p className="error" role="alert">Could not load articles: {error}. <button className="btn" onClick={retry} disabled={loading || loadingMore}>Retry</button></p>}
         {loading && <p className="muted" role="status">Loading articles...</p>}
-        {!loading && !error && items.length === 0 && <p className="empty-state">No articles match these filters yet. New filings and headlines appear here as each ingest cycle runs.</p>}
+        {!loading && !error && items.length === 0 && (IS_SANDBOX ? <SandboxEmptyState subject="Market news" /> : <p className="empty-state">No articles match these filters yet. New filings and headlines appear here as each ingest cycle runs.</p>)}
 
         {items.map((a) => (
           <ArticleCard key={a.id} article={a} />
