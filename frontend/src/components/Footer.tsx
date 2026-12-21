@@ -62,11 +62,7 @@ export default function Footer() {
       </p>
       {/* wraps on phone width (.site-footer nav, Polish v1.0 in globals.css) */}
       <nav aria-label="Footer">
-        <Link href="/research/paper">Working paper</Link>
-        <Link href="/paper">Paper portfolio</Link>
-        <Link href="/graph">Event graph</Link>
         <Link href="/methodology">Methodology</Link>
-        <Link href="/newsletter#subscribe">Subscribe</Link>
         <Link href="/status">Status</Link>
         <Link href="/legal/disclaimer">Disclaimer</Link>
         <Link href="/legal/terms">Terms</Link>

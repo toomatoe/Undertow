@@ -22,6 +22,8 @@ Start with individuals who want to build and evaluate financial signals without 
 
 ## User workflow
 
+The primary navigation follows four stages: Discover (filings, news, event graph), Research (Signal Studio and published studies), Validate (backtest), Track (forward journal and hypothetical portfolio). Secondary learning and system tools are kept in More. Existing routes remain accessible.
+
 1. Choose a research question or a numeric signal, define the universe, horizon, benchmark, decision schedule and costs.
 2. Retrieve data through explicit schemas and point-in-time feature extraction; verify availability, coverage, source rights and identity mapping.
 3. Review the plan, reserve a chronological holdout, and run a deterministic model comparison on older data.

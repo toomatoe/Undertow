@@ -12,6 +12,8 @@ never places orders, and every simulated number in it is hypothetical.
 
 [Product requirements document](docs/PRD.md): a local-first, beginner-accessible financial research workflow with disciplined model evaluation. The product and economic hypotheses are not yet validated.
 
+**Navigation:** Discover → Research → Validate → Track. Contextual tools remain available in each stage, with tutorials, newsletter, methodology and settings under More. Existing URLs and published studies remain intact.
+
 **Signal Studio** (`/signal-studio`): import a curated CSV containing a stable security ID, ticker, decision time, feature availability time, outcome time, numeric feature and realized asset/benchmark returns. Specify a chronological holdout and assumed round-trip costs. The app rejects look-ahead and duplicates, purges unresolved training outcomes, fits a small explainable baseline without a paid model API, and compares selected unseen events with the unfiltered baseline. Export the aggregate report and data fingerprint. The sample is fictional; the tool does not verify historical universe membership, corporate-action coverage or an investment edge. No orders or portfolio simulation are performed.
 
 ## Screenshots

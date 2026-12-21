@@ -141,7 +141,7 @@
     },
     {
       "id": "fe_core",
-      "paths": ["frontend/src/lib/api.ts", "frontend/src/lib/format.ts", "frontend/src/components/Nav.tsx", "frontend/src/components/Footer.tsx", "frontend/src/app/layout.tsx", "frontend/src/app/error.tsx", "frontend/src/app/not-found.tsx", "frontend/src/app/globals.css", "frontend/src/app/favicon.ico", "frontend/package.json", "frontend/package-lock.json", "frontend/tsconfig.json", "frontend/next.config.ts", "frontend/eslint.config.mjs", "frontend/.gitignore"],
+      "paths": ["frontend/src/lib/api.ts", "frontend/src/lib/workflow.ts", "frontend/src/lib/workflow.test.cjs", "frontend/src/lib/format.ts", "frontend/src/components/Nav.tsx", "frontend/src/components/Footer.tsx", "frontend/src/app/layout.tsx", "frontend/src/app/error.tsx", "frontend/src/app/not-found.tsx", "frontend/src/app/globals.css", "frontend/src/app/favicon.ico", "frontend/package.json", "frontend/package-lock.json", "frontend/tsconfig.json", "frontend/next.config.ts", "frontend/eslint.config.mjs", "frontend/.gitignore"],
       "agents_md": "frontend/AGENTS.md",
       "summary": "Browser API client + types (mirror backend, incl. Graph* types + api.graph; ApiError, admin token helpers, send() for writes), formatting helpers, nav (News at /news, Graph, Paper, Learn, Research tabs; isActive()), footer (Working paper/Paper portfolio/Event graph/Methodology/Subscribe/Status links, admin-error notice), layout, global styles/tokens. next.config.ts sets output: standalone. server-api.ts belongs to fe_ticker.",
       "depends_on": ["api"],
