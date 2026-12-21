@@ -37,6 +37,8 @@ export const STAGES = [
 ] as const;
 
 export const RESOURCES = [
+  { href: "/onboarding", label: "Guided onboarding" },
+  { href: "/account", label: "Local account" },
   { href: "/tutorial.html", label: "Interactive tutorial" },
   { href: "/learn", label: "Learn" },
   { href: "/methodology", label: "Methodology" },

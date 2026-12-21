@@ -140,8 +140,16 @@
       "tests": ["backend/tests/test_security.py", "backend/tests/test_health.py", "backend/tests/test_api.py"]
     },
     {
+      "id": "accounts",
+      "paths": ["backend/app/accounts/", "backend/tests/test_accounts.py"],
+      "agents_md": "backend/AGENTS.md",
+      "summary": "Optional local profile authentication and onboarding state; separate sandbox session and store.",
+      "depends_on": ["config_db", "platform"],
+      "tests": ["backend/tests/test_accounts.py"]
+    },
+    {
       "id": "fe_core",
-      "paths": ["frontend/src/lib/api.ts", "frontend/src/lib/workflow.ts", "frontend/src/lib/workflow.test.cjs", "frontend/src/lib/format.ts", "frontend/src/components/Nav.tsx", "frontend/src/components/Footer.tsx", "frontend/src/app/layout.tsx", "frontend/src/app/error.tsx", "frontend/src/app/not-found.tsx", "frontend/src/app/globals.css", "frontend/src/app/favicon.ico", "frontend/package.json", "frontend/package-lock.json", "frontend/tsconfig.json", "frontend/next.config.ts", "frontend/eslint.config.mjs", "frontend/.gitignore"],
+      "paths": ["frontend/src/lib/api.ts", "frontend/src/lib/workflow.ts", "frontend/src/lib/accounts.ts", "frontend/src/lib/studio-example.ts", "frontend/src/app/account/", "frontend/src/app/onboarding/", "frontend/src/lib/workflow.test.cjs", "frontend/src/lib/format.ts", "frontend/src/components/Nav.tsx", "frontend/src/components/Footer.tsx", "frontend/src/app/layout.tsx", "frontend/src/app/error.tsx", "frontend/src/app/not-found.tsx", "frontend/src/app/globals.css", "frontend/src/app/favicon.ico", "frontend/package.json", "frontend/package-lock.json", "frontend/tsconfig.json", "frontend/next.config.ts", "frontend/eslint.config.mjs", "frontend/.gitignore"],
       "agents_md": "frontend/AGENTS.md",
       "summary": "Browser API client + types (mirror backend, incl. Graph* types + api.graph; ApiError, admin token helpers, send() for writes), formatting helpers, nav (News at /news, Graph, Paper, Learn, Research tabs; isActive()), footer (Working paper/Paper portfolio/Event graph/Methodology/Subscribe/Status links, admin-error notice), layout, global styles/tokens. next.config.ts sets output: standalone. server-api.ts belongs to fe_ticker.",
       "depends_on": ["api"],
@@ -222,7 +230,7 @@
     },
     {
       "id": "tooling",
-      "paths": ["scripts/", ".claude/workflows/", ".claude/launch.json", "docker-compose.yml", ".gitignore", "backend/Dockerfile", "backend/.dockerignore", "backend/requirements.txt", "backend/requirements-dev.txt", "backend/pytest.ini", "backend/tests/conftest.py", "Makefile", "docker-compose.prod.yml", ".github/", "frontend/Dockerfile", "frontend/.dockerignore", ".gitattributes", ".vscode/"],
+      "paths": ["scripts/", ".claude/workflows/", ".claude/launch.json", "docker-compose.yml", ".gitignore", "backend/Dockerfile", "backend/.dockerignore", "backend/requirements.txt", "backend/requirements-dev.txt", "backend/pytest.ini", "backend/tests/conftest.py", "Makefile", "docker-compose.prod.yml", "docker-compose.sandbox.yml", ".github/", "frontend/Dockerfile", "frontend/.dockerignore", ".gitattributes", ".vscode/"],
       "agents_md": "docs/AGENT_PROCESS.md",
       "summary": "Agent tooling and local infra: scripts/start.ps1 (Windows one-command local start), scripts/pytest.sh (parallel-safe tests on mounted source: backend/ at /app, repo read-only at /repo), scripts/reproduce.sh (offline study replay + compare), Makefile shortcuts, feature-graph workflow, preview config, local compose file (web profile) and the optional, for-later prod compose file, api and web Dockerfiles, CI workflow (.github/workflows/ci.yml), ignore/attributes rules, api requirements, pytest config and conftest.",
       "depends_on": [],

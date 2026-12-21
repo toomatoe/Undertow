@@ -3,7 +3,7 @@
 Undertow is a personal, locally run research platform for SEC filings by small US companies (under $2B public float).
 It watches EDGAR, tags each new filing with a signal (offerings, restatements, auditor changes, insider cluster purchases
 and more), and shows it next to an event study of how similar stocks moved afterwards, after costs. It runs on your own
-machine with Docker, is free, has no accounts and is not hosted anywhere. It is for research and education only: it
+machine with Docker, is free, supports optional local accounts and is not hosted anywhere. It is for research and education only: it
 never places orders, and every simulated number in it is hypothetical.
 
 > Research and education only. Nothing here is financial advice or a recommendation to trade any security.
@@ -13,6 +13,12 @@ never places orders, and every simulated number in it is hypothetical.
 [Product requirements document](docs/PRD.md): a local-first, beginner-accessible financial research workflow with disciplined model evaluation. The product and economic hypotheses are not yet validated.
 
 **Navigation:** Discover → Research → Validate → Track. Contextual tools remain available in each stage, with tutorials, newsletter, methodology and settings under More. Existing URLs and published studies remain intact.
+
+**Guided onboarding** (`/onboarding`): walk through Discover, Research, Validate and Track, and run a clearly fictional experiment before working with real data. Continue as a guest or save completion to a local account.
+
+**Local accounts** (`/account`): optional username/password profiles, expiring HttpOnly sessions and per-account onboarding completion. Passwords are salted and hashed; sessions are hashed at rest. Accounts do not isolate existing research, watchlists or internal tools across users; do not expose this app publicly. Set `LOCAL_ACCOUNTS_MODE=off` to disable account endpoints.
+
+**Developer sandbox:** run `docker compose -f docker-compose.sandbox.yml up -d --build` and open <http://localhost:3001>. This standalone project has distinct database/data volumes, account files, session cookie names and localhost ports. It does not load the normal `.env` or mount the normal vault. Register a new developer account with test credentials; there is no built-in password. Regular accounts stay on <http://localhost:3000>. The sandbox is not a permission bypass. No live order execution exists.
 
 **Signal Studio** (`/signal-studio`): import a curated CSV containing a stable security ID, ticker, decision time, feature availability time, outcome time, numeric feature and realized asset/benchmark returns. Specify a chronological holdout and assumed round-trip costs. The app rejects look-ahead and duplicates, purges unresolved training outcomes, fits a small explainable baseline without a paid model API, and compares selected unseen events with the unfiltered baseline. Export the aggregate report and data fingerprint. The sample is fictional; the tool does not verify historical universe membership, corporate-action coverage or an investment edge. No orders or portfolio simulation are performed.
 
@@ -43,7 +49,7 @@ The [working paper](docs/paper/WORKING_PAPER.md) is also rendered in the app at 
   estimated costs and borrow. It is paper-only: there is no broker connection and no code path that places orders.
 - **Event graph** (`/graph`): recent filings and news clustered by wording, company and timing, with a replayable
   timeline, adapted from University of Louisville disaster social-media research. Links show association, not cause.
-- **Local only:** everything binds to `127.0.0.1`. There is no paid tier, no accounts and no public deployment.
+- **Local only:** everything binds to `127.0.0.1`. There is no paid tier, hosted account system or public deployment.
 
 ## Key findings
 

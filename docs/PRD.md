@@ -41,6 +41,12 @@ The primary navigation follows four stages: Discover (filings, news, event graph
 - Clearly labeled fictional fixture for onboarding. Minimum observations and no significance or readiness claim. Event averages are not cumulative portfolio returns.
 - Preserve all published research and paper portfolio behavior.
 
+### Local onboarding and account sandbox
+
+- A four-step guided first run executes a fictional example and explains the limitations, with guest or local-account onboarding completion.
+- Optional local password profiles use salted hashes and expiring per-mode session cookies; regular and developer profiles cannot authenticate against each other's stores. A separate Docker Sandbox project isolates its research database and files from the regular instance.
+- This is not hosted account infrastructure: research data is shared inside one local instance. Public multi-user access requires identity-provider review, authorization, tenant-scoped data, recovery, abuse and security controls.
+
 ### Phase 2: Point-in-time data foundation
 
 - Ingest only permitted, appropriately licensed sources. Keep historical raw data local when license requires. Preserve source, observation time, first availability, revisions and release lag.

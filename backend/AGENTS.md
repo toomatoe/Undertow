@@ -284,3 +284,7 @@ in multi-agent runs only the Verify step uses it (docs/AGENT_PROCESS.md).
 ## Signal Studio
 
 Signal Studio: `POST /api/research/signal-studio`, research admin policy; bounded local CSV, no storage or network, pure evaluation in `app/research/signal_studio.py`. See docs/PRD.md.
+
+## Local profiles
+
+`app/accounts/` manages local username/password profiles and onboarding state. Account cookies are separate by mode. These profiles never authorize broker access or isolate the shared research database; keep localhost-only. See README and PRD.

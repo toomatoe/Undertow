@@ -7,7 +7,7 @@ optional Claude enrichment, a hash-sealed track record, a live forward test of t
 hypothetical paper portfolio, a working paper, a weekly newsletter with optional email delivery, a Learn section, a
 `/status` page, an Obsidian vault export (Markdown notes, plus the user's thesis notes read back onto ticker pages) and an
 event graph (`/graph`: recent filings and news clustered by wording, company and timing; links are associations, not
-causes). It runs on the owner's machine via Docker (ports on 127.0.0.1): no paid tier, no accounts, no hosting.
+causes). It runs on the owner's machine via Docker (ports on 127.0.0.1): no paid tier, optional local profiles, no hosting.
 Research and education only; it never places orders.
 
 Read this file, then only the AGENTS.md of the folder you are working in.

@@ -57,7 +57,7 @@ export default function Footer() {
         Undertow shows general information about public filings and historical statistics. It is not investment advice and it does not
         trade. Simulated results are hypothetical.
         <span className="footer-local">
-          Runs locally: a personal research tool on your own machine, with no accounts and no hosted service.
+          Runs locally: a personal research tool on your own machine, with optional local profiles and no hosted service.
         </span>
       </p>
       {/* wraps on phone width (.site-footer nav, Polish v1.0 in globals.css) */}
