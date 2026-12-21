@@ -190,11 +190,12 @@ export default function BacktestPage() {
       <div>
         <h1>Backtest</h1>
         <p className="muted small">
-          {report.strategy.name} · generated {new Date(report.generated_at).toLocaleString()}
+          Historical 424B4/5 prospectus-form simulation · generated {new Date(report.generated_at).toLocaleString()}
         </p>
       </div>
 
       <ResearchRunPanel kind="backtest" hasReport onComplete={reload} />
+      <p className="muted small">The historical simulation selected 424B4/5 filings by form; it did not verify fixed-price terms. Detailed new filing categories are not evaluated in this report.</p>
       {error && <div role="alert"><p className="error">Couldn&apos;t refresh the report; showing the previous result. {error}</p><button onClick={reload}>Retry loading report</button></div>}
 
       {/* 1. Verdict */}
@@ -213,8 +214,7 @@ export default function BacktestPage() {
               single month was {pct(A.metrics.worst_month)}.
             </li>
             <li>
-              <strong>Is it skill or luck?</strong> After allowing for the {of.trials} variations tried, there is a {pctAbs(of.dsr_A ?? 0, 0)} chance the
-              out-of-sample result reflects a real edge (we want 95%).
+              <strong>Multiple-testing adjustment:</strong> After {of.trials} variations, the out-of-sample Deflated Sharpe confidence is {of.dsr_A == null ? "unavailable" : pctAbs(of.dsr_A, 1)} (threshold 95%). This is a statistical diagnostic, not the probability of a profitable strategy.
             </li>
             <li>
               <strong>Checklist:</strong> {passed} of {research.length} research checks pass; {report.readiness.length - research.length} operational steps are
@@ -230,7 +230,8 @@ export default function BacktestPage() {
 
       {report.key_finding?.text && (
         <section className="panel bt-finding">
-          <h2>What we learned</h2>
+          <h2>What the historical simulation showed</h2>
+          <p className="muted small">Archived form-based report commentary; not evidence of a future trading edge.</p>
           <p>{report.key_finding.text}</p>
         </section>
       )}
@@ -244,7 +245,6 @@ export default function BacktestPage() {
         </p>
       </section>
 
-      <p className="muted small">Historical selection used 424B4/5 forms as an offering proxy; it did not verify fixed-price terms. The effect of the more precise live filing categories has not been measured.</p>
 
       {/* 3. Headline tiles */}
       <section className="panel">
@@ -454,7 +454,7 @@ export default function BacktestPage() {
           <h3 className="bt-sub">Overfitting check</h3>
           <p className="small">
             Try enough variations and one will look good by chance. The <strong>luck Sharpe</strong> is the best Sharpe you&apos;d expect from{" "}
-            {of.trials} random tries with no real edge; the <strong>Deflated Sharpe</strong> is the probability the real Sharpe beats it.
+            {of.trials} random tries with no real edge; the <strong>Deflated Sharpe</strong> is a model-based confidence statistic for exceeding that benchmark, not a probability of profit.
           </p>
           <div className="tiles">
             <Tile name="Variations tried" value={of.trials ?? "—"} hint="Distinct search attempts ever run (stress tests and seeds excluded)" />

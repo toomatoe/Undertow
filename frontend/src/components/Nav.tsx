@@ -2,12 +2,36 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { activeStage, isUnder, RESOURCES, STAGES } from "@/lib/workflow";
+import { useEffect, useRef } from "react";
+import { activeStage, isUnder, isMoreResource, MORE_RESOURCES, STAGES } from "@/lib/workflow";
 
 export default function Nav() {
   const path = usePathname() ?? "/";
   const stage = activeStage(path);
-  const inResources = RESOURCES.some(link => isUnder(path, link.href));
+  const inResources = isMoreResource(path);
+  const toolsRef = useRef<HTMLDetailsElement>(null);
+  const triggerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const dismissOutside = (event: PointerEvent) => {
+      const menu = toolsRef.current;
+      if (menu?.open && event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+    };
+    const dismissWithEscape = (event: KeyboardEvent) => {
+      const menu = toolsRef.current;
+      if (event.key !== "Escape" || !menu?.open) return;
+      menu.open = false;
+      triggerRef.current?.focus();
+      event.preventDefault();
+    };
+    document.addEventListener("pointerdown", dismissOutside);
+    document.addEventListener("keydown", dismissWithEscape);
+    return () => {
+      document.removeEventListener("pointerdown", dismissOutside);
+      document.removeEventListener("keydown", dismissWithEscape);
+    };
+  }, []);
+
   return (
     <>
       <header className="nav workflow-nav">
@@ -23,16 +47,22 @@ export default function Nav() {
           ))}
         </nav>
         <div className="workflow-utilities">
-        <details className="workflow-tools" key={path}>
-          <summary className={inResources ? "tab active" : "tab"}>More</summary>
-          <div className="workflow-menu">
-            <span className="workflow-menu-title">Resources and settings</span>
-            {RESOURCES.filter(link => link.href !== "/account").map(link => link.href.endsWith(".html")
-              ? <a key={link.href} href={link.href}>{link.label}</a>
-              : <Link key={link.href} href={link.href} aria-current={isUnder(path, link.href) ? "page" : undefined}>{link.label}</Link>)}
-          </div>
-        </details>
-        <Link href="/account" className="workflow-account" aria-current={path === "/account" ? "page" : undefined}>Account</Link>
+          <details ref={toolsRef} className="workflow-tools" key={path}>
+            <summary ref={triggerRef} className={inResources ? "tab active" : "tab"}>
+              <span>More</span>
+              <svg className="workflow-chevron" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+                <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </summary>
+            <nav className="workflow-menu" aria-label="Resources and settings">
+              <span className="workflow-menu-title">Resources and settings</span>
+              {MORE_RESOURCES.map(link => link.href.endsWith(".html")
+                ? <a key={link.href} href={link.href}>{link.label}</a>
+                : <Link key={link.href} href={link.href} aria-current={isUnder(path, link.href) ? "page" : undefined}
+                    onClick={() => { if (toolsRef.current) toolsRef.current.open = false; }}>{link.label}</Link>)}
+            </nav>
+          </details>
+          <Link href="/account" className="workflow-account" aria-current={path === "/account" ? "page" : undefined}>Account</Link>
         </div>
       </header>
       {stage && stage.links.length > 1 && (

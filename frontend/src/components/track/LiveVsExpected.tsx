@@ -52,7 +52,7 @@ export default function LiveVsExpected({ summary, error }: { summary: JournalSum
   return (
     <section className="panel">
       <div className="panel-head bt-wrap">
-        <h2>Live results vs what the backtest expected</h2>
+        <h2>Recorded results vs historical evidence</h2>
         {summary && hidden > 0 && (
           <label className="check small">
             <input type="checkbox" checked={showAll} onChange={(e) => setShowAll(e.target.checked)} />
@@ -64,14 +64,14 @@ export default function LiveVsExpected({ summary, error }: { summary: JournalSum
         Each row is one kind of filing in one company size. &quot;Live&quot; is the average move versus IWM for filings recorded here; &quot;Edge
         Lab&quot; is what the historical event study found for the same signal and size. Hit rate is the share that moved the expected way (▼
         signals: fell versus IWM; ▲ and ◆ signals: rose). We wait for {MIN_RESULTS} results before showing a live average.
-        {summary?.marked && <> Prices last updated {new Date(`${summary.marked}T12:00:00`).toLocaleDateString()}.</>}
+        {summary?.marked && <> Journal last evaluated {new Date(`${summary.marked}T12:00:00`).toLocaleDateString()}.</>}
       </p>
       {error ? (
         <p className="error small">Couldn&apos;t load the summary: {error}</p>
       ) : !summary ? (
         <p className="muted small">Loading…</p>
       ) : !sorted.length ? (
-        <p className="muted small">No signals recorded yet.</p>
+        <p className="muted small">No eligible journal signals recorded yet.</p>
       ) : (
         <div className="table-scroll">
           <table className="data tr-table tr-summary">

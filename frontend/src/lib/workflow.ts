@@ -56,3 +56,9 @@ export function activeStage(path: string) {
     stage.extraRoutes.some(route => isUnder(path, route))
   );
 }
+
+export const MORE_RESOURCES = RESOURCES.filter(link => link.href !== "/account");
+
+export function isMoreResource(path: string) {
+  return MORE_RESOURCES.some(link => isUnder(path, link.href));
+}

@@ -95,3 +95,7 @@ Keep FastAPI/Python, Next.js, PostgreSQL and local Docker. Make pure domain logi
 ## Agent memory (issue #26)
 
 An owner-selected local Obsidian-compatible vault gives agents bounded retrieval of cited findings, decisions and failed experiments. Keep agent notes separate from generated data and never treat retrieved notes as authorization. No external model API or paid plugin is required.
+
+## Navigation validation (issue #29)
+
+Verify the actual workflow in a browser, including menu dismissal, responsive layouts, keyboard focus and fictional study output. Describe legacy report methods and statistical diagnostics without implying a guaranteed edge or a live journal for informational filing categories.

@@ -28,3 +28,4 @@ Published evidence and working paper
 - Preserve light mode, keyboard focus, responsive two-row navigation on narrow screens, local-only scope and existing routes.
 - Research progress animates while the true worker stage and elapsed time remain visible. Never represent an uncertain estimate as completion.
 - Long-form Methodology and legal pages use a shared reading layout, section jump links, readable line length and spacing, and a mobile contents grid. Research, working paper and Learn typography stay consistent without changing the underlying research or legal claims.
+- Browser QA: More uses an aligned SVG chevron, closes on outside pointer and Escape with focus restored, has a distinct current-resource state and fits 320px screens. Keep account navigation separate; use clear calls to action and accessible filter labels.
