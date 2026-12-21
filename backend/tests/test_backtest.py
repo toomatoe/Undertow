@@ -148,3 +148,23 @@ def test_overfitting_block_publishes_exact_dsr_inputs():
     assert out["n_returns_A"] == 300 and out["n_returns_B"] == 120
     assert out["trial_sharpe_std"] == round(statistics.stdev(trials.values()), 4)
     assert overfitting_block({"A": rets["A"]}, {"A|x": 0.4})["trial_sharpe_std"] == 0.0  # < 2 trials: no luck benchmark
+
+
+def test_deflated_sharpe_gate_describes_confidence_not_profit_probability():
+    from app.backtest.report import readiness
+
+    period = {
+        "metrics": {"sharpe": 0.8, "total_return": 0.05, "max_drawdown": 0.1,
+                    "signals": 20, "trades": 15, "skipped": {}},
+        "stress": [{"label": "Worst case", "sharpe": 0.1},
+                   {"label": "Half of names", "total_return": 0.01}],
+        "capacity": [{"capital": 100_000, "fill_rate": 0.6}],
+        "monte_carlo": {"sharpe_p05": 0.3},
+    }
+    report = {"periods": {"A": period, "B": period},
+              "overfitting": {"dsr_A": 0.9, "trials": 14}, "borrow_check": {}}
+    gate = next(row for row in readiness(report, {}) if row["gate"] == "Deflated Sharpe (A)")
+    assert gate["status"] == "fail" and gate["value"] == 0.9
+    assert "confidence statistic" in gate["why"]
+    assert "14 configurations" in gate["why"]
+    assert "not a probability of profit" in gate["why"]

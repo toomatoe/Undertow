@@ -46,6 +46,8 @@ class HealthInputs:
     last_halts_poll: datetime | None = None
     edgar_poll_seconds: int = 30
     ingest_interval_seconds: int = 300
+    ingest_enabled: bool = True
+    edgar_enabled: bool = True
     journal_marked: date | None = None
     newsletter_latest: dict | None = None  # {id, week_end}
     alerts_channel: str = "none"
@@ -71,9 +73,9 @@ def _age(now: datetime, then: datetime | None) -> float | None:
     return None if then is None else round(max((now - then).total_seconds(), 0.0), 1)
 
 
-def _poller(now: datetime, last: datetime | None, enabled: bool) -> dict:
+def _poller(now: datetime, last: datetime | None, enabled: bool, disabled_detail: str) -> dict:
     if not enabled:
-        return {"status": "disabled", "age_seconds": None, "detail": "fast poll off (EDGAR_POLL_SECONDS=0); EDGAR runs in the ingest cycle"}
+        return {"status": "disabled", "age_seconds": None, "detail": disabled_detail}
     age = _age(now, last)
     hours = in_edgar_hours(now)
     stale = age is None or age > EDGAR_STALE_SECONDS
@@ -91,7 +93,9 @@ def evaluate(inp: HealthInputs, now: datetime | None = None) -> dict:
 
     limit = INGEST_STALE_FACTOR * inp.ingest_interval_seconds
     age = _age(now, inp.last_ingest_ok)
-    if not inp.db_ok:
+    if not inp.ingest_enabled:
+        comps["ingest"] = {"status": "disabled", "age_seconds": None, "detail": "No live filing or news sources enabled"}
+    elif not inp.db_ok:
         comps["ingest"] = {"status": "unknown", "age_seconds": None, "detail": "database unavailable"}
     elif age is None:
         comps["ingest"] = {"status": "degraded", "age_seconds": None, "detail": "no successful ingest run yet"}
@@ -101,8 +105,10 @@ def evaluate(inp: HealthInputs, now: datetime | None = None) -> dict:
                            "detail": f"last successful run {int(age)}s ago (limit {limit}s)"}
 
     polling = inp.edgar_poll_seconds > 0
-    comps["edgar_poller"] = _poller(now, inp.last_edgar_poll, polling)
-    comps["halts_poller"] = _poller(now, inp.last_halts_poll, polling)
+    edgar_disabled = ("EDGAR source disabled (EDGAR_ENABLED=false)" if not inp.edgar_enabled else
+                      "Fast poll off (EDGAR_POLL_SECONDS=0); EDGAR runs in the ingest cycle")
+    comps["edgar_poller"] = _poller(now, inp.last_edgar_poll, polling and inp.edgar_enabled, edgar_disabled)
+    comps["halts_poller"] = _poller(now, inp.last_halts_poll, polling, "Fast halt poll disabled (EDGAR_POLL_SECONDS=0)")
 
     comps["journal"] = ({"status": "ok", "last_mark": inp.journal_marked.isoformat(), "detail": f"prices marked {inp.journal_marked.isoformat()}"}
                         if inp.journal_marked else {"status": "unknown", "last_mark": None, "detail": "not marked since the API started"})

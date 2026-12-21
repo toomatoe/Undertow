@@ -318,7 +318,7 @@ export default function BacktestPage() {
                   </td>
                   <td>{gateValue(g)}</td>
                   <td>{g.threshold}</td>
-                  <td className="bt-wraptext muted">{g.why}</td>
+                  <td className="bt-wraptext muted">{g.gate.startsWith("Deflated Sharpe") ? "Model-based confidence statistic for exceeding the multiple-testing Sharpe benchmark; not a probability of profit." : g.why}</td>
                 </tr>
               ))}
             </tbody>
