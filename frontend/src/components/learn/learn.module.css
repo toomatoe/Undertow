@@ -4,16 +4,20 @@
   max-width: 880px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 24px;
+  padding-block: clamp(24px, 4vw, 44px);
+  font-size: 15px;
+  line-height: 1.65;
 }
 
 .page h1 {
-  font-size: 26px;
+  font-size: clamp(28px, 4vw, 36px);
+  letter-spacing: -.035em;
   line-height: 1.2;
 }
 
 .page h2 {
-  font-size: 18px;
+  font-size: 21px;
   margin-bottom: 8px;
 }
 
@@ -70,7 +74,7 @@
 .section {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
 }
 
 .panel {
@@ -281,7 +285,7 @@
 
 .week {
   border-top: 1px solid var(--border);
-  padding-top: 12px;
+  padding-top: 22px;
 }
 
 .verdict {
@@ -339,7 +343,7 @@
 
 @media (max-width: 640px) {
   .page h1 {
-    font-size: 22px;
+    font-size: 28px;
   }
 
   .controls input[type="number"],

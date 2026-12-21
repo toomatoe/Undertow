@@ -1,13 +1,14 @@
 /* Typography for <Markdown/> (long-form documents such as the working paper). Tokens from globals.css. */
 .md {
   min-width: 0;
-  line-height: 1.65;
+  line-height: 1.75;
   font-size: 1rem;
   overflow-wrap: break-word;
 }
 
 .md h1 {
-  font-size: 1.6rem;
+  font-size: clamp(1.75rem, 3vw, 2.2rem);
+  letter-spacing: -.035em;
   line-height: 1.25;
   margin: 0 0 1rem;
 }
@@ -34,7 +35,7 @@
 
 /* Anchored headings land below the sticky site nav. */
 .md :is(h1, h2, h3, h4, h5, h6)[id] {
-  scroll-margin-top: 72px;
+  scroll-margin-top: 150px;
 }
 
 .md p,
@@ -145,7 +146,7 @@
   }
 
   .md h1 {
-    font-size: 1.3rem;
+    font-size: 1.65rem;
   }
 
   .md h2 {

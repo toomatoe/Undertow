@@ -20,6 +20,10 @@ never places orders, and every simulated number in it is hypothetical.
 
 **Developer sandbox:** run `docker compose -f docker-compose.sandbox.yml up -d --build` and open <http://localhost:3001>. This standalone project has distinct database/data volumes, account files, session cookie names and localhost ports. It does not load the normal `.env` or mount the normal vault. Register a new developer account with test credentials; there is no built-in password. Regular accounts stay on <http://localhost:3000>. The sandbox is not a permission bypass. No live order execution exists. Sandbox empty views explain that ingestion is disabled. Signal Studio and onboarding visualize unseen event returns against the benchmark before and after costs; long research runs show the observed stage and elapsed time.
 
+**Reading experience:** Methodology, legal pages, Research and Learn use clearer typography and spacing, with section links on long reference pages.
+
+**Filing classification:** 424B4/5 prospectus forms are not proof of a newly priced offering. Live informational categories distinguish verified terms from unclear documents; published form-selected studies remain unchanged and must not be treated as fixed-price-only evidence.
+
 **Signal Studio** (`/signal-studio`): import a curated CSV containing a stable security ID, ticker, decision time, feature availability time, outcome time, numeric feature and realized asset/benchmark returns. Specify a chronological holdout and assumed round-trip costs. The app rejects look-ahead and duplicates, purges unresolved training outcomes, fits a small explainable baseline without a paid model API, and compares selected unseen events with the unfiltered baseline. Export the aggregate report and data fingerprint. The sample is fictional; the tool does not verify historical universe membership, corporate-action coverage or an investment edge. No orders or portfolio simulation are performed.
 
 ## Screenshots
@@ -58,7 +62,7 @@ copied from the paper. All returns are historical, market-adjusted averages; eve
 result is **hypothetical**, based on assumed costs and borrow fees, and describes nothing that was traded.
 
 - **In-sample (Oct 2023 to Aug 2026, 21,842 measured events, 102 tests, Bonferroni |t| ≥ 3.49):** one signal survives.
-  Nano-cap companies that price an offering (424B4/424B5) drift -15.63% against the Russell 2000 ETF over the next 20
+  Nano-cap companies filing 424B4/424B5 prospectuses (a form-based offering proxy) drift -15.63% against the Russell 2000 ETF over the next 20
   trading days (n = 302, t = -6.67), -13.67% relative to the same firms on ordinary days, and a hypothetical +8.66% per
   event after assumed costs and borrow.
 - **Pre-registered out-of-sample replication (Oct 2020 to Aug 2023, fresh companies, 21,223 measured events):** not

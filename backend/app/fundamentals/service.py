@@ -7,8 +7,8 @@ count growing, and how long until the company has to raise again.
   restricted-cash-inclusive tag).
 - Burn: trailing-twelve-month operating cash flow. 10-Q cash flows are
   year-to-date, so TTM = last fiscal year + current YTD - prior-year same YTD.
-- Runway: cash / monthly burn, as of the cash date. Raises after that date
-  are listed separately, because they extend it.
+- Runway: cash / monthly burn, as of the cash date. Later prospectus filings
+  are counted separately; they do not establish cash proceeds.
 - Dilution: change in dei:EntityCommonStockSharesOutstanding over ~1 year,
   plus every offering-type filing in the last 3 years.
 
@@ -144,7 +144,7 @@ def dilution_filings(sub: dict, since: date) -> list[dict]:
             out.append({
                 "form": form,
                 "filed": filed,
-                "kind": "unregistered sale (8-K 3.02)" if is_pipe else ("prospectus (priced)" if form.startswith("424B") else "registration"),
+                "kind": "unregistered sale (8-K 3.02)" if is_pipe else ("prospectus (terms unclassified)" if form.startswith("424B") else "registration"),
                 "url": f"https://www.sec.gov/Archives/edgar/data/{int(sub['cik'])}/{acc.replace('-', '')}/{acc}-index.htm",
             })
     return out
@@ -157,7 +157,7 @@ def company_profile(cik: int, data_dir: str, user_agent: str, symbol: str | None
     ocf = ttm_operating_cash_flow(facts)
     hist, change = share_history(facts)
     filings = dilution_filings(sub, date.today() - timedelta(days=3 * 365)) if sub else []
-    raises_since_cash = [f for f in filings if cash and f["filed"] > cash["as_of"] and f["form"].startswith("424B")]
+    prospectuses_since_cash = [f for f in filings if cash and f["filed"] > cash["as_of"] and f["form"].startswith("424B")]
     si = None
     if symbol:
         try:
@@ -173,7 +173,7 @@ def company_profile(cik: int, data_dir: str, user_agent: str, symbol: str | None
         "share_change_1y": change,
         "dilution_filings": filings,
         "offerings_last_12m": sum(1 for f in filings if f["form"].startswith("424B") and f["filed"] >= (date.today() - timedelta(days=365)).isoformat()),
-        "raises_since_cash_date": len(raises_since_cash),
+        "raises_since_cash_date": len(prospectuses_since_cash),
         "short_interest": si,
     }
 

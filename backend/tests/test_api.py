@@ -357,7 +357,7 @@ def test_newsletter_and_digest_sends_are_gated_and_never_crash(monkeypatch):
 def test_forward_test_signal_on_api_with_insider_evidence(tmp_path, monkeypatch):
     """insider_cluster_purchase articles show on /api/signals with the insider study's micro / 5d row (bundled copy
     when DATA_DIR has no insider study); the catalog lists it after the main signals with forward_test: true."""
-    from app.pipeline.signals import ALL_SIGNALS
+    from app.pipeline.signals import ALL_SIGNALS, LIVE_PROSPECTUS_SIGNALS
 
     monkeypatch.setattr(main.settings, "data_dir", str(tmp_path))
     monkeypatch.setattr(state, "forward_evidence", None)
@@ -381,4 +381,4 @@ def test_forward_test_signal_on_api_with_insider_evidence(tmp_path, monkeypatch)
 
     catalog = client.get("/api/signals/catalog").json()
     assert [c["code"] for c in catalog][-1] == "insider_cluster_purchase" and catalog[-1]["forward_test"] is True
-    assert len(catalog) == len(ALL_SIGNALS) + 1 and not any(c["forward_test"] for c in catalog[:-1])
+    assert len(catalog) == len(ALL_SIGNALS) + len(LIVE_PROSPECTUS_SIGNALS) + 1 and not any(c["forward_test"] for c in catalog[:-1])

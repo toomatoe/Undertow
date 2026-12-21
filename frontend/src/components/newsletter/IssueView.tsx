@@ -160,7 +160,7 @@ export default function IssueView({ issue }: { issue: NewsletterIssue }) {
 
       <section className="panel">
         <h2>Dilution watch</h2>
-        <p className="muted small">Companies with 2+ offering-type filings this week, or a priced offering with reported cash runway under 6 months.</p>
+        <p className="muted small">Companies with two or more offering-type filings, or an explicitly classified fixed-price offering with reported cash runway under six months. Older issues used the legacy form-based proxy.</p>
         {issue.dilution_watch.length === 0 ? (
           <p className="muted small">None this week.</p>
         ) : (

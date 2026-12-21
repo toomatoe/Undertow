@@ -48,7 +48,7 @@ export default function ResearchPage() {
       <h1>Research</h1>
       <p className="muted">
         What Undertow&apos;s data says about SEC filings and small-cap returns, written up with its methods and failures. Event-study numbers
-        are historical averages; net and backtest numbers are hypothetical. Nothing here is investment advice.
+        are historical averages; net and backtest numbers are hypothetical. The historical offering studies used a form-based proxy (424B4/5), not verified fixed-price deals. Nothing here is investment advice.
       </p>
 
       <section aria-labelledby="paper">

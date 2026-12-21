@@ -15,7 +15,8 @@ from app.models import Article, ArticleTicker, IngestRun
 from app.pipeline.dedupe import title_hash, url_hash
 from app.pipeline.enrich import Enricher, EnrichmentFailed
 from app.pipeline.events import broadcaster
-from app.pipeline.signals import signal_def, signals_for_filing
+from app.pipeline.prospectus import PROSPECTUS_FORMS
+from app.pipeline.signals import LIVE_PROSPECTUS_SIGNALS, live_signals_for_filing, signal_def
 from app.pipeline.tickers import TickerUniverse, tag_tickers
 from app.sources.alpaca import AlpacaNewsSource
 from app.sources.base import RawArticle, Source
@@ -50,6 +51,8 @@ def build_sources(settings: Settings, universe: TickerUniverse, include_edgar: b
 def is_duplicate(session: Session, raw: RawArticle, uhash: str, thash: str) -> bool:
     if session.scalar(select(Article.id).where(Article.url_hash == uhash)):
         return True
+    if raw.source == "edgar" and raw.form in PROSPECTUS_FORMS:
+        return False
     window_start = raw.published_at - TITLE_DEDUPE_WINDOW
     return bool(
         session.scalar(
@@ -94,7 +97,7 @@ def backfill_signals(session: Session) -> int:
     for article in rows:
         form = article.title.split(":", 1)[0].strip()
         items = parse_items(article.snippet) if form == "8-K" else []
-        sigs = signals_for_filing(form, items)
+        sigs = live_signals_for_filing(form, items)
         article.form = form
         article.signals = [s.code for s in sigs] or None
         article.severity = max((s.severity for s in sigs), default=None)
@@ -113,12 +116,19 @@ def fetch_bodies(session: Session, user_agent: str, limit: int) -> int:
     done = 0
     for article in pending:
         try:
-            article.body = fetch_filing_text(article.url, user_agent) or ""
+            if article.form in PROSPECTUS_FORMS and any(code in LIVE_PROSPECTUS_SIGNALS for code in article.signals or []):
+                article.body = fetch_filing_text(article.url, user_agent, form=article.form) or ""
+                sigs = live_signals_for_filing(article.form, [], article.body)
+                article.signals = [s.code for s in sigs]
+                article.severity = max(s.severity for s in sigs)
+            else:
+                article.body = fetch_filing_text(article.url, user_agent) or ""
             done += 1
         except Exception as exc:
             log.info("Filing text unavailable for %s: %s", article.url, exc)
             article.body = ""  # don't retry forever
         session.commit()
+        broadcaster.publish("article_updated", {"id": article.id})
         time.sleep(0.25)  # two requests per filing; stay under SEC's 10 req/s
     return done
 

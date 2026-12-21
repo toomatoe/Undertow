@@ -86,3 +86,8 @@ Keep FastAPI/Python, Next.js, PostgreSQL and local Docker. Make pure domain logi
 - Long research jobs expose their observed stage, elapsed time, indeterminate progress and lost-connection state; never invent a completion percentage. Historical backtests show real report equity and drawdown when available.
 
 - Apply the visual direction in [UI design notes](UI_DESIGN.md): one prominent entry point, four illustrated workflow cards, accessible navigation and a visible local account entry.
+
+## Filing classification and readable research (issue #25)
+
+- Treat 424B4/5 as a form category, not proof of a fixed-price offering. New live content classifications must be conservative, informational, and not inherit historical performance evidence. Preserve published form-based studies and sealed journals; quantify the effect only in a separately pre-registered evaluation with verified filings.
+- Methodology and legal documents have clear heading hierarchy, section links, paragraph spacing, readable line lengths, and responsive navigation. Keep research and Learn prose consistent. The visual treatment does not change historical results.

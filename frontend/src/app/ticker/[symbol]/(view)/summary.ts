@@ -92,7 +92,7 @@ export function summarySentences({ detail: d, fundamentals: f, halts }: TickerDa
 
   if (f) {
     const n = f.offerings_last_12m;
-    out.push(`It filed ${n} priced offering prospectus${n === 1 ? "" : "es"} (424B) between ${yearAgo} and ${to}.`);
+    out.push(`It filed ${n} 424B prospectus${n === 1 ? "" : "es"} between ${yearAgo} and ${to}.`);
   }
 
   const si = f?.short_interest;

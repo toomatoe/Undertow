@@ -190,7 +190,7 @@
     },
     {
       "id": "fe_content",
-      "paths": ["frontend/src/app/methodology/", "frontend/src/app/legal/", "frontend/src/components/DraftNotice.tsx", "frontend/src/app/newsletter/", "frontend/src/components/newsletter/", "frontend/src/app/research/", "frontend/src/app/trading/", "frontend/src/components/SubscribeForm.tsx", "frontend/src/components/SubscribeForm.module.css", "frontend/src/content/", "frontend/src/components/markdown/"],
+      "paths": ["frontend/src/app/methodology/", "frontend/src/app/legal/", "frontend/src/components/DraftNotice.tsx", "frontend/src/app/newsletter/", "frontend/src/components/newsletter/", "frontend/src/app/research/", "frontend/src/app/trading/", "frontend/src/components/SubscribeForm.tsx", "frontend/src/components/SubscribeForm.module.css", "frontend/src/content/", "frontend/src/components/markdown/", "frontend/src/components/reading/"],
       "agents_md": "frontend/AGENTS.md",
       "summary": "Methodology (incl. the Event graph section: method, UofL credits, association-not-cause), legal drafts, server-rendered newsletter archive and issue pages (/newsletter, /newsletter/[issue]) with the SubscribeForm client island, /research index, /research/paper (working paper from src/content/working-paper.md, a byte-identical copy of docs/paper/WORKING_PAPER.md, rendered by the safe components/markdown/ renderer; no dangerouslySetInnerHTML), /trading -> /paper redirect.",
       "depends_on": ["fe_core", "fe_ticker"],

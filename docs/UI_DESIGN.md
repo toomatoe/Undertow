@@ -27,3 +27,4 @@ Published evidence and working paper
 - Keep text and numbers accessible; signed values and a zero baseline communicate meaning independent of color.
 - Preserve light mode, keyboard focus, responsive two-row navigation on narrow screens, local-only scope and existing routes.
 - Research progress animates while the true worker stage and elapsed time remain visible. Never represent an uncertain estimate as completion.
+- Long-form Methodology and legal pages use a shared reading layout, section jump links, readable line length and spacing, and a mobile contents grid. Research, working paper and Learn typography stay consistent without changing the underlying research or legal claims.

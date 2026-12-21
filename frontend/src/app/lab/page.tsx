@@ -398,6 +398,7 @@ export default function LabPage() {
       </div>
 
       {selected === "oos" && main && <Comparison main={main} oos={study} />}
+      {selected !== "insider_purchases" && <p className="muted small">The historical offering category uses 424B4/5 forms as a proxy; it does not verify fixed-price terms. New informational filing categories are not evaluated by these studies.</p>}
       {selected === "oos" && !main && <p className="muted small">The in-sample study is not loaded, so the in-sample vs out-of-sample comparison is unavailable.</p>}
 
       <section className="panel">

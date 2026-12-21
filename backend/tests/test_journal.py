@@ -67,9 +67,9 @@ def test_record_new_and_summary(tmp_path):
     Base.metadata.create_all(engine)
     with SessionLocal() as s:
         s.add(Company(symbol="TINY", cik=1, name="Tiny", public_float=20_000_000, size_bucket="nano"))
-        s.add(Article(url="u1", url_hash="u1", title_hash="t1", title="424B5: Tiny", source="edgar", source_name="SEC",
-                      published_at=datetime(2026, 3, 4, 14, tzinfo=timezone.utc), form="424B5",
-                      signals=["offering_priced"], severity=2, tickers=[ArticleTicker(symbol="TINY", method="edgar")]))
+        s.add(Article(url="u1", url_hash="u1", title_hash="t1", title="8-K: Tiny", source="edgar", source_name="SEC",
+                      published_at=datetime(2026, 3, 4, 14, tzinfo=timezone.utc), form="8-K",
+                      signals=["unregistered_equity"], severity=2, tickers=[ArticleTicker(symbol="TINY", method="edgar")]))
         s.add(Article(url="u2", url_hash="u2", title_hash="t2", title="8-K: Unknown", source="edgar", source_name="SEC",
                       published_at=datetime(2026, 3, 4, 14, tzinfo=timezone.utc), form="8-K",
                       signals=["auditor_change"], severity=2, tickers=[ArticleTicker(symbol="NOSIZE", method="edgar")]))
@@ -77,10 +77,10 @@ def test_record_new_and_summary(tmp_path):
         assert record_new(s, str(tmp_path)) == 1  # the unsized ticker is skipped
         assert record_new(s, str(tmp_path)) == 0  # idempotent
         e = s.query(JournalEntry).one()
-        assert (e.ticker, e.size_bucket, e.primary_signal, e.direction) == ("TINY", "nano", "offering_priced", "-")
+        assert (e.ticker, e.size_bucket, e.primary_signal, e.direction) == ("TINY", "nano", "unregistered_equity", "-")
         e.abn_5, e.abn_20 = -0.10, -0.20
         s.commit()
-        rows = summary(s, {("offering_priced", "nano", 20): {"mean_abnormal": -0.156}})
+        rows = summary(s, {("unregistered_equity", "nano", 20): {"mean_abnormal": -0.156}})
         assert rows[0]["n"] == 1 and rows[0]["hit_20"] == 1.0 and rows[0]["expected_20"] == -0.156
 
 

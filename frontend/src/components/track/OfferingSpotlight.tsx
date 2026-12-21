@@ -29,14 +29,13 @@ export default function OfferingSpotlight({ entries, summary }: { entries: Journ
 
   return (
     <section className="panel tr-spotlight">
-      <h2>Spotlight: nano-cap priced offerings</h2>
+      <h2>Spotlight: historical nano-cap prospectus proxy</h2>
       <p className="small">
-        When a company under $50M sells new shares at a set price, the stock has historically tended to drift down afterwards. This is the
-        signal the backtest is built on, so it&apos;s the one to watch.
+        This legacy journal series selected 424B4/5 filings by form, not verified fixed-price deals. New detailed prospectus classifications do not add to this series.
         {expected !== null && (
           <>
             {" "}
-            The Edge Lab expects an average of <strong>{pct(expected)}</strong> versus IWM after 20 trading days.
+            The historical form-based study measured an average of <strong>{pct(expected)}</strong> versus IWM after 20 trading days.
           </>
         )}
       </p>
@@ -104,7 +103,7 @@ export default function OfferingSpotlight({ entries, summary }: { entries: Journ
           </table>
         </div>
       ) : (
-        <p className="muted small">No nano-cap priced offerings recorded yet.</p>
+        <p className="muted small">No legacy nano-cap prospectus entries recorded.</p>
       )}
     </section>
   );

@@ -25,7 +25,8 @@ from app.fundamentals import service as fundamentals
 from app.journal import digest as journal_digest
 from app.journal import service as journal
 from app.models import Article, Company, JournalEntry, TradingHalt
-from app.pipeline.signals import signal_def
+from app.pipeline.prospectus import FIXED_PRICE
+from app.pipeline.signals import LIVE_PROSPECTUS_SIGNALS, signal_def
 from app.research.eventstudy import ET, RESULTS_FILE
 from app.sources.halts import REASONS, SERIOUS
 
@@ -42,7 +43,7 @@ RUNWAY_MONTHS = 6
 RUNWAY_STALE_DAYS = 400  # older cash figures (company stopped filing XBRL) are shown but never qualify
 MIN_TRACK_N = 5
 NOTE_MAX_CHARS = 520
-OFFERING_SIGNALS = {"offering_priced", "offering_registered", "shelf_registered", "unregistered_equity"}
+OFFERING_SIGNALS = {"offering_priced", "offering_registered", "shelf_registered", "unregistered_equity"} | set(LIVE_PROSPECTUS_SIGNALS)
 ISSUE_ID = re.compile(r"^\d{4}-W\d{2}$")
 # Word stems, so inflections (profitable, selling, buys, targets, opportunities) are caught too.
 BANNED = re.compile(r"\b(buy\w*|sell\w*|short it|target\w*|opportunit\w*|guarantee\w*|profit\w*)\b", re.I)
@@ -214,7 +215,7 @@ def _dilution_watch(filings: list[tuple[Article, Company]], data_dir: str, user_
             continue
         g = groups.setdefault(c.symbol, {"company": c, "count": 0, "priced": False, "filings": [], "last": a.published_at})
         g["count"] += len(offering)
-        g["priced"] |= "offering_priced" in offering
+        g["priced"] |= FIXED_PRICE in offering
         g["last"] = max(_aware(g["last"]), _aware(a.published_at))
         g["filings"].append({"form": a.form, "signals": [_sig(s)["label"] for s in offering], "filed_at": _iso(a.published_at), "url": a.url})
 
@@ -247,7 +248,7 @@ def _dilution_watch(filings: list[tuple[Article, Company]], data_dir: str, user_
         if g["count"] >= 2:
             reasons.append(f"{g['count']} offering-type filings this week")
         if short_runway:
-            reasons.append(f"priced offering with reported cash runway under {RUNWAY_MONTHS} months")
+            reasons.append(f"fixed-price offering filing with reported cash runway under {RUNWAY_MONTHS} months")
         if not reasons:
             continue
         c = g["company"]
@@ -523,7 +524,7 @@ def render_markdown(issue: dict) -> str:
     if issue["top_filings_total"] > len(issue["top_filings"]):
         out += [f"*Plus {issue['top_filings_total'] - len(issue['top_filings'])} more high- or medium-severity filings.*", ""]
 
-    out += ["## Dilution watch", "", f"Companies with 2+ offering-type filings this week, or a priced offering with reported cash runway under {RUNWAY_MONTHS} months.", ""]
+    out += ["## Dilution watch", "", f"Companies with 2+ offering-type filings this week, or a fixed-price offering filing with reported cash runway under {RUNWAY_MONTHS} months.", ""]
     if not issue["dilution_watch"]:
         out += ["None this week.", ""]
     for d in issue["dilution_watch"]:
@@ -636,7 +637,7 @@ def render_html(issue: dict) -> str:
         rows.append(_row(_p(f"Plus {issue['top_filings_total'] - len(issue['top_filings'])} more high- or medium-severity filings.", muted=True, size=12)))
 
     rows.append(_h2("Dilution watch"))
-    rows.append(_row(_p(f"Companies with 2+ offering-type filings this week, or a priced offering with reported cash runway under {RUNWAY_MONTHS} months.", muted=True, size=12)))
+    rows.append(_row(_p(f"Companies with 2+ offering-type filings this week, or a fixed-price offering filing with reported cash runway under {RUNWAY_MONTHS} months.", muted=True, size=12)))
     if not issue["dilution_watch"]:
         rows.append(_row(_p("None this week.", muted=True)))
     for d in issue["dilution_watch"]:
