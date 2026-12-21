@@ -22,15 +22,18 @@ export default function Nav() {
             </Link>
           ))}
         </nav>
+        <div className="workflow-utilities">
         <details className="workflow-tools" key={path}>
           <summary className={inResources ? "tab active" : "tab"}>More</summary>
           <div className="workflow-menu">
             <span className="workflow-menu-title">Resources and settings</span>
-            {RESOURCES.map(link => link.href.endsWith(".html")
+            {RESOURCES.filter(link => link.href !== "/account").map(link => link.href.endsWith(".html")
               ? <a key={link.href} href={link.href}>{link.label}</a>
               : <Link key={link.href} href={link.href} aria-current={isUnder(path, link.href) ? "page" : undefined}>{link.label}</Link>)}
           </div>
         </details>
+        <Link href="/account" className="workflow-account" aria-current={path === "/account" ? "page" : undefined}>Account</Link>
+        </div>
       </header>
       {stage && stage.links.length > 1 && (
         <nav aria-label={stage.label + " tools"} className="workflow-secondary">

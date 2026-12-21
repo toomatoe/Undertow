@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api, ApiError, getAdminToken, setAdminToken, type ResearchJobKind, type ResearchJobs } from "@/lib/api";
+import { elapsedLabel } from "@/lib/study-visuals";
 import styles from "./ResearchRunPanel.module.css";
 
 const names: Record<ResearchJobKind, string> = {
@@ -97,6 +98,12 @@ export default function ResearchRunPanel({ kind, hasReport, onComplete }: {
 
   const latest = jobs?.latest[kind];
   const active = jobs?.active;
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (!active) return;
+    const timer = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(timer);
+  }, [active]);
   const tokenId = `research-token-${kind}`;
   return (
     <section className={`panel ${styles.panel}`} aria-label={`Run ${names[kind]}`}>
@@ -121,6 +128,11 @@ export default function ResearchRunPanel({ kind, hasReport, onComplete }: {
           {authError && <p id={`${tokenId}-error`} role="alert" className={styles.error}>{authError}</p>}
         </div>
       )}
+      {(active || submitting) && <div className={styles.progressBox}>
+        <div className={styles.progressHeading}><strong>{active ? capitalized(active.kind) + " in progress" : "Starting research"}</strong>{active && <span>{elapsedLabel(active.started_at, now)}</span>}</div>
+        <progress aria-label="Research running; remaining time unknown" className={styles.progress} />
+        <p className="muted small">{error ? "Status connection lost. The worker may still be running." : "First runs download historical data. There is no reliable completion percentage yet. You can leave this page and return without interrupting the run."}</p>
+      </div>}
       <div role="status" aria-live="polite" aria-atomic="true" className={styles.status}>
         {!jobs && !error && "Checking research status…"}
         {active && <p>{capitalized(active.kind)} running. {active.message} {active.kind !== kind && "Wait for this run to finish before starting another."} {hasReport && "The previous report remains available below."}</p>}

@@ -8,6 +8,7 @@ import EquityCharts from "@/components/backtest/EquityCharts";
 import { GateStatus, gateValue, label, PERIOD_TITLES, sharpeWord, Signed, SKIP_LABELS } from "@/components/backtest/parts";
 import TradeLog from "@/components/backtest/TradeLog";
 import Waterfall from "@/components/backtest/Waterfall";
+import Link from "next/link";
 import { api, type BacktestMetrics, type BacktestPeriod, type BacktestReport, type BacktestRunLog } from "@/lib/api";
 import { fmtNum, formatMoney, formatUsd, pct, pctAbs, pctOr } from "@/lib/format";
 
@@ -170,7 +171,7 @@ export default function BacktestPage() {
       <main className="page">
         <h1>Backtest</h1>
         <ResearchRunPanel kind="backtest" hasReport={false} onComplete={reload} />
-        {error?.startsWith("404") ? <p>No backtest yet. Start a run above to generate the report.</p> : error ? <div role="alert"><p className="error">Couldn&apos;t load the backtest. Check the backend connection. {error}</p><button onClick={reload}>Retry loading report</button></div> : <p role="status">Loading report…</p>}
+        {error?.startsWith("404") ? <section className="panel"><h2>No backtest report yet</h2><p>After the historical simulation finishes, equity and drawdown charts will appear here.</p><p>For an instant fictional example, <Link className="btn" href="/signal-studio">try Signal Studio</Link>.</p></section> : error ? <div role="alert"><p className="error">Couldn&apos;t load the backtest. Check the backend connection. {error}</p><button onClick={reload}>Retry loading report</button></div> : <p role="status">Loading report…</p>}
       </main>
     );
   }

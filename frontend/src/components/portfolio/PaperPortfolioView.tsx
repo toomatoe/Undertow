@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import SandboxEmptyState, { IS_SANDBOX } from "@/components/SandboxEmptyState";
 import { useEffect, useState } from "react";
 
 import { api, type PaperPortfolio, type PaperPosition, type PaperSignalRow } from "@/lib/api";
@@ -233,7 +234,7 @@ export default function PaperPortfolioView() {
     body = <p className="muted">Loading…</p>;
   } else if (data.empty_reason) {
     body = (
-      <section className="panel">
+      IS_SANDBOX ? <SandboxEmptyState subject="Paper portfolio" /> : <section className="panel">
         <h2>Nothing to show yet</h2>
         <p className="small">
           The journal is young: positions appear after signals are recorded and marked. See the <Link href="/track-record">track record</Link>{" "}
