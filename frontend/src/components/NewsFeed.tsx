@@ -78,8 +78,8 @@ export default function NewsFeed() {
               </option>
             ))}
           </select>
-          <span className={`live ${live ? "on" : ""}`} title={live ? "Live stream connected" : "Reconnecting…"}>
-            {live ? "LIVE" : "OFFLINE"}
+          <span className={`live ${live && !IS_SANDBOX ? "on" : ""}`} title={IS_SANDBOX ? "Live ingestion disabled in developer sandbox" : live ? "Live stream connected" : "Reconnecting…"}>
+            {IS_SANDBOX ? "SANDBOX" : live ? "LIVE" : "OFFLINE"}
           </span>
         </div>
 

@@ -12,7 +12,7 @@ never places orders, and every simulated number in it is hypothetical.
 
 [Product requirements document](docs/PRD.md): a local-first, beginner-accessible financial research workflow with disciplined model evaluation. The product and economic hypotheses are not yet validated.
 
-**Navigation:** Discover → Research → Validate → Track. Contextual tools remain available in each stage, with tutorials, newsletter, methodology and settings under More. Existing URLs and published studies remain intact.
+**Navigation:** Discover → Research → Validate → Track. Contextual tools remain available in each stage, with tutorials, newsletter, methodology and settings under More. More supports keyboard and outside-click dismissal, with a narrow-screen-safe layout. Existing URLs and published studies remain intact.
 
 **Guided onboarding** (`/onboarding`): walk through Discover, Research, Validate and Track, and run a clearly fictional experiment before working with real data. Continue as a guest or save completion to a local account.
 

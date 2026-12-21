@@ -46,7 +46,7 @@ export default function TrackRecordPage() {
       <main className="page wide bt">
         <h1>Track record</h1>
         <p className="error">Couldn&apos;t load the track record: {error}</p>
-        <p className="muted small">Is the API running on port 8000? If it was built before the journal existed, rebuild it with docker compose up -d --build api.</p>
+        <p className="muted small">Check the local API connection and reload this page.</p>
       </main>
     );
   }
@@ -60,10 +60,7 @@ export default function TrackRecordPage() {
       <div>
         <h1>Track record</h1>
         <p className="tr-intro">
-          A public, timestamped forward test of every filing signal. Each signal is recorded the moment the filing appears on EDGAR and is never
-          edited afterwards. It is then priced at the same close the backtest would trade (the close after the first close the stock could be
-          traded on) and compared with the small-cap index fund IWM over the next 1, 5 and 20 trading days. That shows whether the patterns
-          found in past data keep working on filings nobody had seen yet.
+          A local, timestamped forward test of eligible research signals. The journal preserves recorded entries and compares their hypothetical returns with the small-cap index fund IWM after 1, 5 and 20 trading days. Informational prospectus classifications are not added to the historical offering series.
         </p>
         <p className="muted small">
           {journal.total.toLocaleString()} signals recorded
@@ -85,7 +82,7 @@ export default function TrackRecordPage() {
         IS_SANDBOX ? <SandboxEmptyState subject="Forward journal" /> : <section className="panel">
           <h2>No signals yet</h2>
           <p className="small">
-            The journal fills in automatically: every ingest cycle records new signal filings for companies with a known size, and prices are
+            The journal fills in automatically: each ingest cycle records eligible research signal filings for companies with a known size, and prices are
             added once a day. Check back after the next filings arrive.
           </p>
         </section>

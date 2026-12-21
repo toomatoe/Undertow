@@ -50,7 +50,7 @@ export default function OfferingSpotlight({ entries, summary }: { entries: Journ
         </>
       ) : (
         <p className="tr-collecting">
-          <span aria-hidden="true">◔</span> Collecting data: first 20-day results land about 4 weeks after the first filing.
+          This legacy series is closed to new filings. Existing entries can still reach their 20-day measurement date.
           {points.length === 1 && <> One result so far: {pct(points[0].value)}.</>}
         </p>
       )}

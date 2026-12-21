@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { IS_SANDBOX } from "@/components/SandboxEmptyState";
 import { accounts, type AccountSession } from "@/lib/accounts";
 import styles from "../onboarding/flow.module.css";
 
@@ -34,7 +35,7 @@ export default function AccountPage() {
     catch (e) { setError(e instanceof Error ? e.message : "Could not sign out."); }
     finally { setBusy(false); }
   }
-  const sandbox = session?.mode === "sandbox";
+  const sandbox = session ? session.mode === "sandbox" : IS_SANDBOX;
   return <main className={styles.page}>
     <span className={styles.eyebrow}>{sandbox ? "Developer sandbox" : "Local profile"}</span>
     <h1>{sandbox ? "Developer account" : "Your Undertow account"}</h1>

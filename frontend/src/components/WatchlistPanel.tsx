@@ -37,7 +37,7 @@ export default function WatchlistPanel({ onChange }: { onChange?: () => void }) 
           if (symbol.trim()) toggle(symbol.trim().toUpperCase(), true);
         }}
       >
-        <input placeholder="Add ticker" value={symbol} onChange={(e) => setSymbol(e.target.value.toUpperCase())} />
+        <input aria-label="Ticker symbol" placeholder="Add ticker" value={symbol} onChange={(e) => setSymbol(e.target.value.toUpperCase())} />
         <button className="btn" type="submit">
           Add
         </button>
