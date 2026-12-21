@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { IS_SANDBOX } from "@/components/SandboxEmptyState";
 import { useCallback, useEffect, useState } from "react";
 
 import { api, isAdminApiError, type Status, type TrendingTicker } from "@/lib/api";
@@ -9,13 +10,14 @@ import { formatScore, sentimentClass, timeAgo } from "@/lib/format";
 export default function Sidebar({ refreshKey }: { refreshKey: number }) {
   const [trending, setTrending] = useState<TrendingTicker[]>([]);
   const [status, setStatus] = useState<Status | null>(null);
+  const [statusError, setStatusError] = useState(false);
   const [hours, setHours] = useState(24);
   const [ingesting, setIngesting] = useState(false);
   const [ingestError, setIngestError] = useState<{ text: string; toStatus: boolean } | null>(null);
 
   const load = useCallback(() => {
     api.trending(hours).then(setTrending).catch(() => setTrending([]));
-    api.status().then(setStatus).catch(() => setStatus(null));
+    api.status().then(next => { setStatus(next); setStatusError(false); }).catch(() => setStatusError(true));
   }, [hours]);
 
   useEffect(load, [load, refreshKey]);
@@ -67,9 +69,9 @@ export default function Sidebar({ refreshKey }: { refreshKey: number }) {
       <section className="panel">
         <div className="panel-head">
           <h2>Sources</h2>
-          <button onClick={ingestNow} disabled={ingesting} className="btn">
+          {!IS_SANDBOX && <button onClick={ingestNow} disabled={ingesting} className="btn">
             {ingesting ? "Fetching…" : "Fetch now"}
-          </button>
+          </button>}
         </div>
         {ingestError && (
           <p className="error small" role="alert">
@@ -77,16 +79,17 @@ export default function Sidebar({ refreshKey }: { refreshKey: number }) {
           </p>
         )}
         {!status ? (
-          <p className="error">API unreachable. Is the backend running on :8000?</p>
+          <p className={statusError ? "error" : "muted small"}>{statusError ? "Could not load source status. Check the local API." : "Loading source status…"}</p>
         ) : (
           <>
             <p className="muted small">
               {status.articles} articles · {status.enriched} AI-enriched · {status.tickers_loaded.toLocaleString()} symbols
             </p>
-            {!status.enrich_enabled && (
+            {IS_SANDBOX && <p className="muted small">Live ingestion and external data integrations are intentionally disabled in this sandbox.</p>}
+            {!IS_SANDBOX && !status.enrich_enabled && (
               <p className="hint">Set ANTHROPIC_API_KEY in .env to add AI summaries, sentiment and ticker tagging.</p>
             )}
-            {!status.alpaca_enabled && (
+            {!IS_SANDBOX && !status.alpaca_enabled && (
               <p className="hint">Add Alpaca paper keys in .env for the Benzinga real-time feed.</p>
             )}
             <ul className="sources">
