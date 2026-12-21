@@ -9,6 +9,9 @@ FIXED_PRICE = "offering_fixed_price"
 ATM_PROGRAM = "offering_atm_program"
 
 _COVER_END = re.compile(r"(?i)\b(?:table of contents|about this prospectus supplement|risk factors)\b")
+_LEADING_CONTENTS_LINK = re.compile(
+    r"(?i)^.{0,160}?\btable of contents\s+(?=filed pursuant to rule\s+424\s*\(b\)\s*\([45]\))"
+)
 _ISSUER_OFFER = re.compile(
     r"(?i)\bwe (?:are offering|hereby offer|are selling)\s+[\d,]+\s+shares of (?:our )?common stock\b"
 )
@@ -20,7 +23,9 @@ _ATM_AGREEMENT = re.compile(
     r"equity distribution agreement|sales agreement)\b"
 )
 _VARIABLE_SALES = re.compile(
-    r"(?i)\bwe (?:may|can) offer and sell (?:shares of )?(?:our )?common stock(?:(?![.!?]\s).){0,250}?\bfrom time to time\b"
+    r"(?i)\b(?:we (?:may|can) offer and sell (?:shares of )?(?:our )?common stock"
+    r"(?:(?![.!?]\s).){0,250}?\bfrom time to time|"
+    r"shares of our common stock that may be offered and sold from time to time)\b"
 )
 _ATM_CONTEXT = re.compile(r"(?i)\b(?:at[- ]the[- ]market|ATM offering)\b")
 _RESALE = re.compile(r"(?i)\b(?:selling stockholders?|selling shareholders?|selling securityholders?|for resale)\b")
@@ -35,7 +40,9 @@ class ProspectusClassification:
 def classify_prospectus(body: str | None) -> ProspectusClassification:
     if not body:
         return ProspectusClassification(UNCLASSIFIED)
-    cover = _COVER_END.split(" ".join(body.split())[:6000], maxsplit=1)[0]
+    text = " ".join(body.replace("\u200b", "").replace("\ufeff", "").split())[:6000]
+    text = _LEADING_CONTENTS_LINK.sub("", text, count=1)
+    cover = _COVER_END.split(text, maxsplit=1)[0]
     issuer = _ISSUER_OFFER.search(cover)
     price = _OFFER_PRICE.search(cover)
     variable = _VARIABLE_SALES.search(cover)
