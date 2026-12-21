@@ -19,6 +19,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <Nav />
+        {process.env.NEXT_PUBLIC_SANDBOX === "true" && <div className="sandbox-banner" role="status">Developer sandbox · separate local instance · no live orders</div>}
         {children}
         <Footer />
       </body>

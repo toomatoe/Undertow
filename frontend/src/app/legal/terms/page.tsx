@@ -9,12 +9,12 @@ export default function TermsPage() {
     <main className="page prose legal">
       <DraftNotice />
       <h1>Terms of use</h1>
-      <p className="muted">Last updated October 19, 2026</p>
+      <p className="muted">Last updated December 21, 2026</p>
 
       <h2>1. What Undertow is</h2>
       <p>
         Undertow is a personal research tool that you run on your own computer. It collects general financial information about public
-        SEC filings and market events and shows statistical research about them. It is free, has no accounts and is not offered as a hosted
+        SEC filings and market events and shows statistical research about them. It is free, supports optional local profiles and is not offered as a hosted
         service. By running or using it, you agree to these terms and to the <Link href="/legal/disclaimer">Disclaimer</Link>, which is
         part of them.
       </p>

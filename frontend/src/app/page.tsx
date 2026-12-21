@@ -40,9 +40,9 @@ export default async function Home() {
           Undertow puts the research workflow in one place.
         </p>
         <div className={styles.actions}>
-          <Link href="/signal-studio" className={styles.primary}>Start a research experiment</Link>
+          <Link href="/onboarding" className={styles.primary}>Get started</Link>
+          <Link href="/signal-studio" className={styles.secondary}>Start a research experiment</Link>
           <Link href="/signals" className={styles.secondary}>Discover live events</Link>
-          <a href="/tutorial.html" className={styles.secondary}>Quick tutorial</a>
         </div>
         <p className={styles.notAdvice}>
           General information about public filings and historical statistics only. Not investment advice. Simulated results are hypothetical.

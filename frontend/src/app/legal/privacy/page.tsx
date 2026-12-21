@@ -7,17 +7,17 @@ export default function PrivacyPage() {
     <main className="page prose legal">
       <DraftNotice />
       <h1>Privacy</h1>
-      <p className="muted">Last updated October 19, 2026</p>
+      <p className="muted">Last updated December 21, 2026</p>
 
       <p>
         Undertow runs on your own computer. Everything it stores stays in your local database and data folder; nobody else operates a
-        server for it, and there are no accounts.
+        server for it. Optional account profiles live on the local instance.
       </p>
 
       <h2>What is stored, and where</h2>
       <ul>
         <li>
-          <strong>No accounts.</strong> Watchlists are stored in your local Undertow database, not tied to any identity.
+          <strong>Local profiles.</strong> Your username, salted password hash, hashed session tokens and onboarding status are stored locally. The browser uses a local session cookie. Watchlists and research data remain shared within the local installation and are not isolated by profile. The separate developer sandbox uses separate volumes and session cookies.
         </li>
         <li>
           <strong>Local logs:</strong> the API and web containers write standard request logs (address, time, page) on your machine only.

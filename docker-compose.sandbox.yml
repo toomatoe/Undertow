@@ -1,0 +1,51 @@
+# Standalone local development instance; no regular .env, volumes, credentials or vault.
+name: undertow-sandbox
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: sandbox
+      POSTGRES_PASSWORD: sandbox-local-only
+      POSTGRES_DB: sandbox
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sandbox"]
+      interval: 3s
+      retries: 20
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://sandbox:sandbox-local-only@db:5432/sandbox
+      DATA_DIR: /app/data
+      LOCAL_ACCOUNTS_MODE: sandbox
+      PUBLIC_BASE_URL: http://localhost:3001
+      CORS_ORIGINS: '["http://localhost:3001"]'
+      VAULT_ENABLED: "false"
+      EDGAR_ENABLED: "false"
+      EDGAR_POLL_SECONDS: "0"
+      INGEST_ON_STARTUP: "false"
+      RSS_FEEDS: '{}'
+    ports:
+      - "127.0.0.1:8001:8000"
+    volumes:
+      - apidata:/app/data
+    depends_on:
+      db:
+        condition: service_healthy
+  web:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8001
+        NEXT_PUBLIC_SITE_URL: http://localhost:3001
+        NEXT_PUBLIC_SANDBOX: "true"
+    environment:
+      API_URL_INTERNAL: http://api:8000
+    ports:
+      - "127.0.0.1:3001:3000"
+    depends_on:
+      - api
+volumes:
+  pgdata:
+  apidata:

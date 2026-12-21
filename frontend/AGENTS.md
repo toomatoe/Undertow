@@ -3,7 +3,7 @@
 Next.js 15.5 App Router, React 19, TypeScript (strict). No UI library, no state library, no CSS framework:
 plain components plus `src/app/globals.css`. Path alias `@/*` -> `src/*`.
 Undertow runs locally: the site is http://localhost:3000 and the API http://localhost:8000 by default, with no env
-file needed. There are no accounts, pricing pages or sign-up flows; don't add any.
+file needed. Optional local profile sign-in and guided onboarding are available; no hosted account system or pricing pages. Developer sandbox is a separate local instance.
 
 ## Layout
 

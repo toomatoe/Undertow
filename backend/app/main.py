@@ -18,6 +18,7 @@ from sqlalchemy import String, cast, func, or_, select, text
 from sqlalchemy.orm import Session
 
 from app import health as health_mod
+from app.accounts.routes import router as account_router
 from app.backtest import borrow
 from app.backtest.report import is_search, read_runs, trial_id
 from app.config import AdminSettings, get_settings
@@ -492,8 +493,10 @@ rate_limiter: RateLimiter | None = RateLimiter(
 app.add_middleware(RateLimitMiddleware, get_limiter=lambda: rate_limiter)
 # Added last = outermost, so 429 responses carry CORS headers too.
 app.add_middleware(
-    CORSMiddleware, allow_origins=settings.cors_origins, allow_methods=["*"], allow_headers=["*"]
+    CORSMiddleware, allow_origins=settings.cors_origins, allow_methods=["*"], allow_headers=["*"],
+    allow_credentials=True
 )
+app.include_router(account_router)
 app.include_router(delivery_router)  # /api/subscribe, /api/unsubscribe, ... (app/delivery/AGENTS.md)
 
 SentimentFilter = Literal["positive", "negative", "neutral"]

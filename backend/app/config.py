@@ -1,4 +1,5 @@
 from functools import lru_cache
+from typing import Literal
 
 from pydantic import AliasChoices, Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -51,6 +52,7 @@ class Settings(AdminSettings):
     # SQLite works with zero setup; docker-compose points this at Postgres.
     database_url: str = "sqlite:///./data/undertow.db"
     data_dir: str = "./data"
+    local_accounts_mode: Literal["local", "sandbox", "off"] = "local"
 
     # SEC requires a descriptive User-Agent with contact info on every request.
     sec_user_agent: str = "undertow-dev contact@example.com"
