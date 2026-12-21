@@ -2,55 +2,45 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-
-const TABS = [
-  { href: "/tutorial.html", label: "Start here" },
-  { href: "/news", label: "News" },
-  { href: "/signals", label: "Signals" },
-  { href: "/graph", label: "Graph" },
-  { href: "/track-record", label: "Track record" },
-  { href: "/paper", label: "Paper" },
-  { href: "/newsletter", label: "Newsletter" },
-  { href: "/lab", label: "Edge Lab" },
-  { href: "/signal-studio", label: "Signal Studio" },
-  { href: "/backtest", label: "Backtest" },
-  { href: "/learn", label: "Learn" },
-  { href: "/research", label: "Research" },
-];
-
-/** True when `path` is `href` or below it (segment-aware: /research does not match /researchers). */
-function under(path: string, href: string): boolean {
-  return path === href || path.startsWith(`${href}/`);
-}
-
-/**
- * Active tab: ticker pages belong to News; /research/paper highlights Research (not Paper, which is /paper);
- * the landing page `/` highlights no tab (the brand link is the way home).
- */
-export function isActive(path: string, href: string): boolean {
-  if (href === "/news") return under(path, "/news") || under(path, "/ticker");
-  return under(path, href);
-}
+import { activeStage, isUnder, RESOURCES, STAGES } from "@/lib/workflow";
 
 export default function Nav() {
   const path = usePathname() ?? "/";
+  const stage = activeStage(path);
+  const inResources = RESOURCES.some(link => isUnder(path, link.href));
   return (
-    <header className="nav">
-      <Link href="/" className="brand" aria-current={path === "/" ? "page" : undefined}>
-        Under<span>tow</span>
-      </Link>
-      <nav aria-label="Main">
-        {TABS.map((t) => {
-          const on = isActive(path, t.href);
-          if (t.href.endsWith(".html")) return <a key={t.href} href={t.href} className="tab">{t.label}</a>;
-          return (
-            <Link key={t.href} href={t.href} className={on ? "tab active" : "tab"} aria-current={on ? "page" : undefined}>
-              {t.label}
+    <>
+      <header className="nav workflow-nav">
+        <Link href="/" className="brand" aria-current={path === "/" ? "page" : undefined}>
+          Under<span>tow</span>
+        </Link>
+        <nav aria-label="Research workflow" className="workflow-primary">
+          {STAGES.map(item => (
+            <Link key={item.id} href={item.href} className={stage?.id === item.id ? "tab active" : "tab"}
+              aria-current={path === item.href ? "page" : stage?.id === item.id ? "location" : undefined}>
+              {item.label}
             </Link>
-          );
-        })}
-      </nav>
-      <span className="nav-note">Runs locally · research only · not financial advice</span>
-    </header>
+          ))}
+        </nav>
+        <details className="workflow-tools" key={path}>
+          <summary className={inResources ? "tab active" : "tab"}>More</summary>
+          <div className="workflow-menu">
+            <span className="workflow-menu-title">Resources and settings</span>
+            {RESOURCES.map(link => link.href.endsWith(".html")
+              ? <a key={link.href} href={link.href}>{link.label}</a>
+              : <Link key={link.href} href={link.href} aria-current={isUnder(path, link.href) ? "page" : undefined}>{link.label}</Link>)}
+          </div>
+        </details>
+      </header>
+      {stage && stage.links.length > 1 && (
+        <nav aria-label={stage.label + " tools"} className="workflow-secondary">
+          {stage.links.map(link => {
+            const current = isUnder(path, link.href) || (link.href === "/news" && isUnder(path, "/ticker"));
+            return <Link key={link.href} href={link.href} aria-current={current ? "location" : undefined}
+              className={current ? "stage-link active" : "stage-link"}>{link.label}</Link>;
+          })}
+        </nav>
+      )}
+    </>
   );
 }
