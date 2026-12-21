@@ -413,3 +413,7 @@ lint and build, and builds both images on every push and pull request.
 - Tables are created with `create_all`, plus a stopgap that adds new nullable columns. Move to Alembic before real data matters.
 - No Docker? The backend falls back to SQLite: `cd backend && pip install -r requirements.txt && uvicorn app.main:app --reload` (needs Python 3.12 on the host).
 - Background research for the original idea is in [docs/FEASIBILITY.md](docs/FEASIBILITY.md) and [docs/PRODUCT_RESEARCH.md](docs/PRODUCT_RESEARCH.md) (the latter now background only: Undertow is local-only with no paid tier).
+
+## Agent research memory
+
+[Agent memory workflow](docs/AGENT_MEMORY.md) provides scoped, local retrieval over short source-backed Obsidian notes, without a paid model, external plugin, or full-vault prompt dump. Initialize only in the owner-selected Undertow vault.

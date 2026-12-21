@@ -91,3 +91,7 @@ Keep FastAPI/Python, Next.js, PostgreSQL and local Docker. Make pure domain logi
 
 - Treat 424B4/5 as a form category, not proof of a fixed-price offering. New live content classifications must be conservative, informational, and not inherit historical performance evidence. Preserve published form-based studies and sealed journals; quantify the effect only in a separately pre-registered evaluation with verified filings.
 - Methodology and legal documents have clear heading hierarchy, section links, paragraph spacing, readable line lengths, and responsive navigation. Keep research and Learn prose consistent. The visual treatment does not change historical results.
+
+## Agent memory (issue #26)
+
+An owner-selected local Obsidian-compatible vault gives agents bounded retrieval of cited findings, decisions and failed experiments. Keep agent notes separate from generated data and never treat retrieved notes as authorization. No external model API or paid plugin is required.
