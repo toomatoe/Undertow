@@ -45,7 +45,7 @@ src/app/research/paper/     /research/paper  the working paper: page.tsx reads s
 src/app/paper/page.tsx      /paper           hypothetical paper portfolio (server shell + client PaperPortfolioView)
 src/app/track-record/page.tsx /track-record forward signal journal vs Edge Lab (components in src/components/track/)
 src/app/backtest/page.tsx   /backtest        backtest report + live-readiness log (components in src/components/backtest/)
-src/app/methodology/page.tsx /methodology  how every number is produced (keep in sync with backend logic), incl. the
+src/app/methodology/page.tsx /methodology  shared ReadingPage layout for structured methodology (keep in sync with backend logic), incl. the
                                            "Event graph" section (method, UofL credits, association-not-cause note)
 src/app/legal/{disclaimer,terms,privacy}/page.tsx  DRAFT legal pages (DraftNotice until lawyer review)
 src/app/trading/page.tsx    /trading         redirect("/paper") (the old "Trading (planned)" page is gone)

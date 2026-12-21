@@ -71,7 +71,7 @@ def setup_function():
         ])
         s.add_all([
             filing("TINY", "8-K", ["delisting_notice", "officer_change"], 3, utc(2026, 10, 6, 14)),
-            filing("MICR", "424B4", ["offering_priced"], 2, utc(2026, 10, 7, 21, 5)),
+            filing("MICR", "424B4", ["offering_fixed_price"], 1, utc(2026, 10, 7, 21, 5)),
             filing("DIL", "S-3", ["shelf_registered"], 1, utc(2026, 10, 8, 13)),
             filing("DIL", "8-K", ["unregistered_equity"], 2, utc(2026, 10, 9, 20)),
             filing("BIG", "8-K", ["bankruptcy"], 3, utc(2026, 10, 7, 12)),  # large cap: excluded
@@ -114,11 +114,11 @@ def test_sections(data_dir):
     assert (issue["id"], issue["week_start"], issue["partial"]) == ("2026-W41", "2026-10-05", False)
     assert issue["coverage_note"] is None  # signal filings exist from before the week
     assert h["signal_filings"] == 4 and h["companies"] == 3
-    assert h["by_severity"] == {"3": 1, "2": 2, "1": 1}
+    assert h["by_severity"] == {"3": 1, "2": 1, "1": 2}
     assert h["by_size"] == {"nano": 2, "micro": 2, "small": 0}
 
     top = issue["top_filings"]
-    assert [t["ticker"] for t in top] == ["TINY", "DIL", "MICR"]  # severity 3 first, then 2 newest first
+    assert [t["ticker"] for t in top] == ["TINY", "DIL"]  # severity 3 first, then 2
     tiny = top[0]
     assert tiny["company"] == "Tiny Therapeutics" and tiny["size"] == "nano" and tiny["form"] == "8-K"
     assert [s["label"] for s in tiny["signals"]] == ["Delisting notice", "Executive / director change"]

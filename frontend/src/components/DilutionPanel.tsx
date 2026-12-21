@@ -93,11 +93,11 @@ export default function DilutionPanel({ symbol, initialData }: { symbol: string;
           </span>
         </div>
         <div className="tile">
-          <span className="muted small">Priced offerings, 12 months</span>
+          <span className="muted small">424B prospectuses, 12 months</span>
           <strong>{data.offerings_last_12m}</strong>
           <span className="muted small">
             {data.raises_since_cash_date > 0
-              ? `${data.raises_since_cash_date} raise(s) after the cash date extend the runway`
+              ? `${data.raises_since_cash_date} prospectus filing(s) after the cash date; proceeds not confirmed`
               : "424B prospectuses filed"}
           </span>
         </div>

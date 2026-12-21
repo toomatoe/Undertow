@@ -280,11 +280,11 @@ def test_cap_edges_keeps_strongest_per_type():
 def test_terms_name_has_terms_signal_label_and_tickers():
     seed_topics()
     g = graph()
-    off = next(c for c in g["clusters"] if "Offering priced (424B)" in c["name"])
+    off = next(c for c in g["clusters"] if "424B prospectus (legacy form-based proxy)" in c["name"])
     assert off["name_source"] == "terms"
     assert any(w in off["name"] for w in ("offering", "warrants", "priced"))
     assert off["tickers"][0] in off["name"]
-    assert off["signal_mix"] == [{"code": "offering_priced", "label": "Offering priced (424B)", "count": 6}]
+    assert off["signal_mix"] == [{"code": "offering_priced", "label": "424B prospectus (legacy form-based proxy)", "count": 6}]
     assert off["mean_sentiment"] == pytest.approx(-0.4) and off["sentiment_n"] == 6
     clin = next(c for c in g["clusters"] if c is not off and c["id"] != -1)
     assert any(w in clin["name"] for w in ("clinical", "trial", "phase"))
@@ -350,7 +350,7 @@ def test_llm_namer_with_fake_client_caches_to_data_dir(tmp_path, monkeypatch):
     monkeypatch.setattr(llm.LLMNamer, "_ask", ORIGINAL_ASK)  # undo the autouse guard; the client is a fake
     namer = llm.LLMNamer("test-key", "claude-opus-5-5", str(tmp_path), client=client)
     info = {"id": 0, "member_ids": [3, 1, 2], "terms": ["offering", "warrants"], "titles": ["t"] * 20,
-            "tickers": ["AAA"], "signal_label": "Offering priced (424B)"}
+            "tickers": ["AAA"], "signal_label": "424B prospectus (legacy form-based proxy)"}
     assert namer(info) == "Warrant offerings"
     assert namer(dict(info, member_ids=[1, 2, 3])) == "Warrant offerings"
     assert len(sent) == 1  # second call served from graph_names.json
@@ -453,7 +453,7 @@ def test_contract_shape_and_wording():
     assert g["generated_at"] == NOW
     assert all(nd["published_at"].tzinfo is not None for nd in g["nodes"])
     off = next(nd for nd in g["nodes"] if nd["kind"] == "filing")
-    assert off["signals"] == ["offering_priced"] and off["signal_labels"] == ["Offering priced (424B)"]
+    assert off["signals"] == ["offering_priced"] and off["signal_labels"] == ["424B prospectus (legacy form-based proxy)"]
     assert off["size_bucket"] == "micro" and off["x"] is None
     note = g["method"]["note"]
     assert "not causes" in note and "2408.11133" in note and "2602.02601" in note

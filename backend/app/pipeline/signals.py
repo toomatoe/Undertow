@@ -8,6 +8,8 @@ study measures; the expected direction here is only a prior.
 
 from dataclasses import asdict, dataclass
 
+from app.pipeline.prospectus import ATM_PROGRAM, FIXED_PRICE, PROSPECTUS_FORMS, UNCLASSIFIED, classify_prospectus
+
 
 @dataclass(frozen=True)
 class SignalDef:
@@ -62,9 +64,25 @@ FORWARD_TEST_SIGNALS: dict[str, SignalDef] = {
 }
 
 
+LIVE_PROSPECTUS_SIGNALS = {
+    UNCLASSIFIED: SignalDef(UNCLASSIFIED, "Prospectus (terms unclassified)", "?", 1,
+                            "The form alone does not establish a fixed-price sale or a variable-price program"),
+    FIXED_PRICE: SignalDef(FIXED_PRICE, "Fixed-price share offering", "?", 1,
+                           "The prospectus cover identifies issuer shares and an explicit offering price; not a trading signal"),
+    ATM_PROGRAM: SignalDef(ATM_PROGRAM, "Variable-price sales program (ATM)", "?", 1,
+                           "The prospectus describes an ongoing sales program, not a newly priced fixed-size sale"),
+}
+
+LEGACY_OFFERING = SignalDef(
+    "offering_priced", "424B prospectus (legacy form-based proxy)", "-", 2,
+    "Historical classification by form alone; the price, security and transaction type were not confirmed",
+)
+
+
 def signal_def(code: str) -> SignalDef | None:
-    """SignalDef for a stored signal code: the main taxonomy first, then the forward-test signals."""
-    return ALL_SIGNALS.get(code) or FORWARD_TEST_SIGNALS.get(code)
+    if code == LEGACY_OFFERING.code:
+        return LEGACY_OFFERING
+    return LIVE_PROSPECTUS_SIGNALS.get(code) or ALL_SIGNALS.get(code) or FORWARD_TEST_SIGNALS.get(code)
 
 
 def is_forward_test(code: str) -> bool:
@@ -86,6 +104,12 @@ def signals_for_filing(form: str, items: list[str]) -> list[SignalDef]:
     elif (sig := FORM_SIGNALS.get(base_form)) is not None:
         found[sig.code] = sig
     return sorted(found.values(), key=lambda s: -s.severity)
+
+
+def live_signals_for_filing(form: str, items: list[str], body: str | None = None) -> list[SignalDef]:
+    if form.removesuffix("/A") in PROSPECTUS_FORMS:
+        return [LIVE_PROSPECTUS_SIGNALS[classify_prospectus(body).code]]
+    return signals_for_filing(form, items)
 
 
 def signal_dict(sig: SignalDef) -> dict:

@@ -41,7 +41,8 @@ from app.pipeline.enrich import Enricher
 from app.pipeline.events import broadcaster
 from app.pipeline.ingest import NEW_ARTICLE_HOOKS, backfill_signals, build_sources, poll_edgar, run_ingest
 from app.insiders import evidence as insider_evidence
-from app.pipeline.signals import ALL_SIGNALS, FORWARD_TEST_SIGNALS, is_forward_test, signal_def, signal_dict
+from app.pipeline.prospectus import classify_prospectus
+from app.pipeline.signals import ALL_SIGNALS, FORWARD_TEST_SIGNALS, LIVE_PROSPECTUS_SIGNALS, is_forward_test, signal_def, signal_dict
 from app.pipeline.tickers import TickerUniverse
 from app.research.eventstudy import RESULTS_FILE
 from app.research.oos import OOS_RESULTS_FILE
@@ -181,6 +182,11 @@ def to_out(article: Article) -> ArticleOut:
         if t.size_bucket:
             buckets.append(t.size_bucket)
     for sig in out.signals:
+        if sig.code in LIVE_PROSPECTUS_SIGNALS:
+            classification = classify_prospectus(article.body)
+            if classification.code == sig.code and classification.evidence:
+                sig.why += f". Cover text: {classification.evidence}"
+            continue
         forward = is_forward_test(sig.code)
         out.forward_test = out.forward_test or forward
         source = forward_evidence() if forward else state.evidence
@@ -669,9 +675,10 @@ def list_signals(
 @app.get("/api/signals/catalog", response_model=list[SignalOut])
 def signal_catalog():
     """Main-study signals, then the forward-test signals (forward_test: true; not part of the main study)."""
-    main = sorted(ALL_SIGNALS.values(), key=lambda s: (-s.severity, s.label))
+    main = sorted((signal_def(code) for code in ALL_SIGNALS), key=lambda s: (-s.severity, s.label))
+    live = sorted(LIVE_PROSPECTUS_SIGNALS.values(), key=lambda s: s.label)
     forward = sorted(FORWARD_TEST_SIGNALS.values(), key=lambda s: (-s.severity, s.label))
-    return [signal_dict(s) for s in [*main, *forward]]
+    return [signal_dict(s) for s in [*main, *live, *forward]]
 
 
 STUDY_MISSING = {

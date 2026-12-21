@@ -50,7 +50,7 @@ export default async function WorkingPaperPage() {
       </p>
       <p className={styles.notice} role="note">
         <strong>Working paper, hypothetical results, not investment advice.</strong> Event-study figures are historical, market-adjusted
-        averages; net and backtest figures are hypothetical and depend on assumed costs and borrow. See the{" "}
+        averages; net and backtest figures are hypothetical and depend on assumed costs and borrow. Historical offering results use 424B4/5 forms as a proxy, not verified fixed-price deals. See the{" "}
         <Link href="/methodology">methodology</Link> and <Link href="/legal/disclaimer">disclaimer</Link>.
       </p>
 

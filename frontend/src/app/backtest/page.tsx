@@ -244,6 +244,8 @@ export default function BacktestPage() {
         </p>
       </section>
 
+      <p className="muted small">Historical selection used 424B4/5 forms as an offering proxy; it did not verify fixed-price terms. The effect of the more precise live filing categories has not been measured.</p>
+
       {/* 3. Headline tiles */}
       <section className="panel">
         <h2>Results at a glance ($100k starting balance)</h2>
@@ -262,7 +264,7 @@ export default function BacktestPage() {
       <section className="panel">
         <h2>Where the edge goes</h2>
         <p className="muted small">
-          Start with the raw price drift after a priced offering, then add one real-world friction at a time until we reach the strategy as
+          Start with the raw price drift after a 424B4/5 prospectus filing (the legacy offering proxy), then add one real-world friction at a time until we reach the strategy as
           simulated. Blue ▲ steps help, red ▼ steps hurt; the top and bottom bars are totals. Both periods share one scale. Hover or focus a row
           for trades, median and portfolio results.
         </p>

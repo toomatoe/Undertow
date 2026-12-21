@@ -48,7 +48,7 @@ export function offeringFinding(main: Result<EventStudy>): Finding {
     ...base,
     value: pct(row.mean_abnormal),
     text:
-      `Nano-cap companies that priced an offering drifted ${pct(row.mean_abnormal)} against the benchmark over the next 20 trading days ` +
+      `Nano-cap companies filing 424B4/5 prospectuses (a historical offering proxy) drifted ${pct(row.mean_abnormal)} against the benchmark over the next 20 trading days ` +
       `(n = ${row.n}, t = ${row.t_stat.toFixed(2)}); ${pct(row.mean_net)} per event after assumed costs and borrow.`,
     labels: ["Historical", "Net figure hypothetical"],
     date: main.data.generated_at,

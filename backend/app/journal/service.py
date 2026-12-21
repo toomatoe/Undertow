@@ -23,7 +23,7 @@ from sqlalchemy.orm import Session
 
 from app.backtest import borrow
 from app.models import Article, Company, JournalEntry
-from app.pipeline.signals import is_forward_test, signal_def
+from app.pipeline.signals import LEGACY_OFFERING, LIVE_PROSPECTUS_SIGNALS, is_forward_test, signal_def
 from app.research.eventstudy import ET, day0_index
 from app.research.prices import PriceSeries, load_prices
 
@@ -106,7 +106,7 @@ def record_new(session: Session, data_dir: str) -> int:
             continue
         sym, company = sized[0]
         primary = signal_def(a.signals[0])
-        if primary is None:  # unknown code: never guess a direction
+        if primary is None or primary.code in LIVE_PROSPECTUS_SIGNALS or primary.code == LEGACY_OFFERING.code:
             continue
         b = snap.get(sym) if snap else None
         session.add(

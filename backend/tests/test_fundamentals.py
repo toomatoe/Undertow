@@ -69,4 +69,5 @@ def test_dilution_filings_filter():
     }}}
     got = dilution_filings(sub, today - timedelta(days=3 * 365))
     assert [g["form"] for g in got] == ["424B5", "8-K", "S-3"]
+    assert got[0]["kind"] == "prospectus (terms unclassified)"
     assert got[1]["kind"] == "unregistered sale (8-K 3.02)"

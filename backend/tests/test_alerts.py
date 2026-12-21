@@ -62,7 +62,7 @@ def test_sends_small_cap_signal_with_evidence_and_latency():
     entry = handle(Alerter(settings(), lambda a: EV, post=post), add_filing())
     assert entry.status == "sent" and entry.latency_seconds == 60.0
     payload = post.calls[0][1]["embeds"][0]
-    assert payload["title"].startswith("$TINY · 424B5 · Offering priced")
+    assert payload["title"].startswith("$TINY · 424B5 · 424B prospectus (legacy form-based proxy)")
     assert "-15.6% vs index over 20d" in payload["description"]
     assert "not investment advice" in payload["footer"]["text"]
     text = str(payload).lower()
