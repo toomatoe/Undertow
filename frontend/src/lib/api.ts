@@ -1024,7 +1024,39 @@ export interface GraphQuery {
   source?: GraphSource;
 }
 
+export interface StudioSummary {
+  events: number;
+  securities: number;
+  mean_asset_return: number | null;
+  mean_excess_return: number | null;
+  mean_net_excess_return: number | null;
+  positive_net_fraction: number | null;
+}
+
+export interface StudioReport {
+  version: string;
+  data_sha256: string;
+  holdout_start: string;
+  cost_bps: number;
+  rows: number;
+  train_rows: number;
+  holdout_rows: number;
+  purged_rows: number;
+  identities: number;
+  renamed_identities: number;
+  reused_tickers: number;
+  overlapping_holdout_rows: number;
+  rule: { direction: "at_or_above" | "below"; threshold: number };
+  training_selected: StudioSummary;
+  holdout_selected: StudioSummary;
+  holdout_baseline: StudioSummary;
+  warnings: string[];
+  validated: false;
+}
+
 export const api = {
+  signalStudio: (body: { csv: string; holdout_start: string; cost_bps: number }) =>
+    send<StudioReport>("/api/research/signal-studio", "POST", { admin: true, body, timeoutMs: 15000 }),
   researchJobs: async () => {
     const res = await fetch(`${API_BASE}/api/research/jobs`, { cache: "no-store", signal: AbortSignal.timeout(15000) });
     if (!res.ok) throw await errorFor(res, false);

@@ -312,3 +312,7 @@ All user-facing copy follows `docs/PRODUCT_RESEARCH.md` section 4 and `/legal/di
 - **Markdown rendering:** render Markdown only through `components/markdown/Markdown.tsx`, which builds React elements.
   Never use `dangerouslySetInnerHTML` for Markdown or any document text, and never add an HTML-string Markdown library (the escaped JSON-LD `<script>` tags are the only `dangerouslySetInnerHTML` use).
 - When the backend logic changes (signals, entry timing, costs), update `/methodology` in the same PR.
+
+## Signal Studio
+
+Signal Studio: `/signal-studio` is a client page with local CSV import, synthetic example, holdout and cost form, aggregate report export. Uses the existing research-admin request helper.

@@ -167,3 +167,7 @@ patched to raise. `test_oos.py` asserts `OOS_DESIGN` matches the pre-registratio
 `test_snapshot.py` covers manifest round-trip/tamper detection, `compare_results` and that `CACHE_SUBDIRS` includes
 (and the CLI `write` hashes) the insider caches.
 Use synthetic `PriceSeries`; never hit SEC or Yahoo in tests.
+
+## Signal Studio
+
+Signal Studio is independent of the published studies; use `signal_studio.evaluate` for bounded curated input, point-in-time checks, train cutoff and holdout comparisons. Do not claim verified historical constituent data or portfolio returns.

@@ -45,11 +45,11 @@
     },
     {
       "id": "research",
-      "paths": ["backend/app/research/", "backend/tests/test_eventstudy.py", "backend/tests/test_oos.py", "backend/tests/test_snapshot.py", "backend/tests/test_paper_numbers.py"],
+      "paths": ["backend/app/research/", "backend/tests/test_eventstudy.py", "backend/tests/test_oos.py", "backend/tests/test_snapshot.py", "backend/tests/test_paper_numbers.py", "backend/tests/test_signal_studio.py"],
       "agents_md": "backend/app/research/AGENTS.md",
       "summary": "Edge Lab event study (StudyDesign/run_design, firm-clustered t, --offline replay), pre-registered out-of-sample study (oos.py, PREREGISTRATION_OOS.md), hash-only input manifests and canonical compare (snapshot.py), Yahoo price loader (raw/adjusted prices, split unadjusting). paper_numbers.py: HEADLINE claims of docs/paper/WORKING_PAPER.md checked against docs/results (test needs the repo at /repo, mounted by scripts/pytest.sh).",
       "depends_on": ["pipeline"],
-      "tests": ["backend/tests/test_eventstudy.py", "backend/tests/test_oos.py", "backend/tests/test_snapshot.py", "backend/tests/test_paper_numbers.py"]
+      "tests": ["backend/tests/test_eventstudy.py", "backend/tests/test_oos.py", "backend/tests/test_snapshot.py", "backend/tests/test_paper_numbers.py", "backend/tests/test_signal_studio.py"]
     },
     {
       "id": "backtest",
@@ -166,7 +166,7 @@
     },
     {
       "id": "fe_research",
-      "paths": ["frontend/src/app/lab/", "frontend/src/app/backtest/", "frontend/src/components/backtest/", "frontend/src/app/track-record/", "frontend/src/components/track/", "frontend/src/components/ResearchRunPanel.tsx", "frontend/src/components/ResearchRunPanel.module.css"],
+      "paths": ["frontend/src/app/lab/", "frontend/src/app/backtest/", "frontend/src/components/backtest/", "frontend/src/app/track-record/", "frontend/src/components/track/", "frontend/src/components/ResearchRunPanel.tsx", "frontend/src/components/ResearchRunPanel.module.css", "frontend/src/app/signal-studio/"],
       "agents_md": "frontend/AGENTS.md",
       "summary": "Edge Lab (study selector main/oos/insider_purchases, OOS comparison + confirmatory verdicts), Backtest and Track record pages (incl. SealPanel) and their charts.",
       "depends_on": ["fe_core", "fe_learn"],

@@ -12,6 +12,7 @@ const TABS = [
   { href: "/paper", label: "Paper" },
   { href: "/newsletter", label: "Newsletter" },
   { href: "/lab", label: "Edge Lab" },
+  { href: "/signal-studio", label: "Signal Studio" },
   { href: "/backtest", label: "Backtest" },
   { href: "/learn", label: "Learn" },
   { href: "/research", label: "Research" },

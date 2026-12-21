@@ -26,6 +26,7 @@ export const metadata: Metadata = {
 };
 
 const QUICK_LINKS = [
+  { href: "/signal-studio", title: "Signal Studio", text: "Evaluate your own curated dataset against unseen historical outcomes" },
   { href: "/news", title: "News", text: "Live feed of filings and market headlines" },
   { href: "/signals", title: "Signals", text: "Filing signals with their study evidence" },
   { href: "/track-record", title: "Track record", text: "Forward journal, sealed with a daily hash chain" },
