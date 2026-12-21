@@ -38,6 +38,15 @@ FIXED = (
     ("The selling stockholders may offer 900 shares for resale. Offering price is $4 per share.", UNCLASSIFIED),
     ("The warrants have an exercise price of $4 per share.", UNCLASSIFIED),
     ("Table of contents " + FIXED, UNCLASSIFIED),
+    ("424B5 prospectus.htm Table of Contents \u200bFiled Pursuant to Rule 424(b)(5) " + ATM, ATM_PROGRAM),
+    ("Table of Contents Filed Pursuant to Rule 424(b)(4) " + FIXED, FIXED_PRICE),
+    ("Table of Contents Filed Pursuant to Rule 424(b)(5) Prospectus Supplement. "
+     "We amended the Equity Distribution Agreement to increase the maximum amount of "
+     "shares of our common stock that may be offered and sold from time to time through agents. "
+     "Sales may be at the market under Rule 415.", ATM_PROGRAM),
+    ("Shares of our common stock that may be offered and sold from time to time. "
+     "No distribution agreement is specified.", UNCLASSIFIED),
+    ("Table of Contents Filed Pursuant to Rule 424(b)(5) Prospectus Supplement Table of Contents " + FIXED, UNCLASSIFIED),
     ("Previously we entered into a fixed-price deal. The offering price is $3 per share.", UNCLASSIFIED),
 ])
 def test_conservative_classification(body, expected):
