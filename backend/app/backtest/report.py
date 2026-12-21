@@ -331,7 +331,7 @@ def readiness(report: dict, coverage: dict) -> list[dict]:
              "Period A never touched the signal's discovery. This is the honest test."),
         gate("Out-of-sample return after costs", a["metrics"]["total_return"] > 0, a["metrics"]["total_return"], "> 0", "Must make money net of spread, slippage and borrow."),
         gate("Deflated Sharpe (A)", report["overfitting"]["dsr_A"] >= 0.95, report["overfitting"]["dsr_A"], ">= 0.95",
-             f"Probability the Sharpe is real after {report['overfitting']['trials']} configurations were tried."),
+             f"Model-based confidence statistic for exceeding the multiple-testing Sharpe benchmark after {report['overfitting']['trials']} configurations; not a probability of profit."),
         gate("Max drawdown", max(a["metrics"]["max_drawdown"], b["metrics"]["max_drawdown"]) <= 0.30,
              max(a["metrics"]["max_drawdown"], b["metrics"]["max_drawdown"]), "<= 30%", "Deeper drawdowns get abandoned or margin-called in practice."),
         gate("Survives worst-case stress (A)", worst["sharpe"] > 0, worst["sharpe"], "Sharpe > 0",

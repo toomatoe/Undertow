@@ -224,3 +224,41 @@ def test_uptime_cycle_appends(tmp_path, monkeypatch):
     main.uptime_cycle()
     rows = health.read_snapshots(str(tmp_path))
     assert len(rows) == 2 and set(rows[0]["c"]) >= {"db", "ingest", "edgar_poller"}
+
+
+def test_disabled_sources_are_not_outages_during_market_hours():
+    inputs = fresh(ingest_enabled=False, edgar_enabled=False, edgar_poll_seconds=0,
+                   last_ingest_ok=None, last_edgar_poll=None, last_halts_poll=None)
+    result = evaluate(inputs, WED_11_ET)
+    assert result["status"] == "ok"
+    components = result["components"]
+    for key in ("ingest", "edgar_poller", "halts_poller"):
+        assert components[key]["status"] == "disabled"
+        assert components[key]["age_seconds"] is None
+    assert "No live" in components["ingest"]["detail"]
+    assert "EDGAR_ENABLED=false" in components["edgar_poller"]["detail"]
+    assert "halt" in components["halts_poller"]["detail"]
+    inputs.db_ok = False
+    assert evaluate(inputs, WED_11_ET)["status"] == "down"
+
+
+def test_disabling_edgar_does_not_mask_enabled_news_staleness_or_halts():
+    result = evaluate(fresh(edgar_enabled=False, last_ingest_ok=None,
+                            last_edgar_poll=None, last_halts_poll=WED_11_ET), WED_11_ET)
+    assert result["status"] == "degraded"
+    assert result["components"]["ingest"]["status"] == "degraded"
+    assert result["components"]["edgar_poller"]["status"] == "disabled"
+    assert result["components"]["halts_poller"]["status"] == "ok"
+
+
+def test_sandbox_source_settings_reach_health_endpoint(monkeypatch):
+    monkeypatch.setattr(main.settings, "edgar_enabled", False)
+    monkeypatch.setattr(main.settings, "edgar_poll_seconds", 0)
+    monkeypatch.setattr(main.settings, "rss_feeds", {})
+    monkeypatch.setattr(main.settings, "alpaca_api_key_id", None)
+    monkeypatch.setattr(main.settings, "alpaca_api_secret_key", None)
+    body = client.get("/api/health/details").json()
+    assert body["status"] == "ok"
+    assert body["components"]["ingest"]["status"] == "disabled"
+    assert body["components"]["edgar_poller"]["status"] == "disabled"
+    assert body["components"]["halts_poller"]["status"] == "disabled"

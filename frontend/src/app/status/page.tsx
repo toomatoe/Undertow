@@ -34,7 +34,7 @@ const STATE_TEXT: Record<HealthState, string> = {
   ok: "Operational",
   degraded: "Degraded",
   down: "Down",
-  disabled: "Not configured",
+  disabled: "Disabled",
   unknown: "No data yet",
 };
 
@@ -362,10 +362,10 @@ export default function StatusPage() {
       {details && (
         <section className={`panel ${styles.overall} ${styles[details.status]}`} aria-live="polite">
           <h2 className={styles.overallTitle}>
-            <Dot state={details.status} /> {details.status === "ok" ? "All core systems operational" : details.status === "degraded" ? "Degraded" : "Down"}
+            <Dot state={details.status} /> {details.status === "ok" ? "Enabled core systems operational" : details.status === "degraded" ? "Degraded" : "Down"}
           </h2>
           <p className="muted small">
-            Core systems: {details.thresholds.critical.map(label).join(", ")}. Ingest counts as stale after{" "}
+            Core systems: {details.thresholds.critical.map(label).join(", ")}. Intentionally disabled sources do not count as outages. Enabled ingest counts as stale after{" "}
             {Math.round(details.thresholds.ingest_stale_seconds / 60)} min; the EDGAR poller after {Math.round(details.thresholds.edgar_stale_seconds / 60)} min
             during EDGAR hours ({details.thresholds.edgar_hours_et} ET).
           </p>

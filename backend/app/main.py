@@ -438,6 +438,8 @@ def health_inputs() -> health_mod.HealthInputs:
         db_ok=db_ok, db_error=db_error, last_ingest_ok=last_ingest,
         last_edgar_poll=state.last_edgar_poll, last_halts_poll=state.last_halts_poll,
         edgar_poll_seconds=settings.edgar_poll_seconds, ingest_interval_seconds=settings.ingest_interval_seconds,
+        ingest_enabled=bool(settings.edgar_enabled or settings.rss_feeds or settings.alpaca_enabled),
+        edgar_enabled=settings.edgar_enabled,
         journal_marked=state.journal_marked,
         newsletter_latest={"id": issues[0]["id"], "week_end": issues[0].get("week_end")} if issues else None,
         alerts_channel=state.alerter.channel if state.alerter else "none", alerts_last=alert_last,
