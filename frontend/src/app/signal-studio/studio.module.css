@@ -16,10 +16,12 @@
 .primary {background: var(--accent); color: #071327; font-weight: 700; padding: 12px; justify-self: start}
 .note {color: var(--muted); overflow-wrap: anywhere}
 .error {color: var(--neg); font-weight: 600}
-.results {display: grid; gap: 14px; scroll-margin-top: 80px}
+.results {display: grid; gap: 14px; scroll-margin-top: 110px}
 .metrics {display: grid; gap: 12px}
 .metrics div {display: grid; gap: 3px; padding-bottom: 9px; border-bottom: 1px solid var(--border)}
 .metrics dt {font-size: 12px; color: var(--muted)}
 .metrics dd {font-size: 20px; font-variant-numeric: tabular-nums}
 .card ul {padding-left: 18px; display: grid; gap: 6px}
 @media (max-width: 700px) {.comparison,.settings {grid-template-columns: 1fr}.page {padding: 24px 12px}.card {padding: 16px}}
+
+@media(max-width:760px) {.results {scroll-margin-top: 104px}}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import KeyFindings from "@/components/home/KeyFindings";
+import WorkflowIllustration from "@/components/home/WorkflowIllustration";
 import { insiderFinding, offeringFinding, oosFinding } from "@/components/home/findings";
 import styles from "@/components/home/home.module.css";
 import { getEventStudy, SITE_URL } from "@/lib/server-api";
@@ -34,37 +35,33 @@ export default async function Home() {
     <main className={styles.page}>
       <section className={styles.hero} aria-labelledby="hero-title">
         <span className={styles.eyebrow}>Runs locally · research only</span>
-        <h1 id="hero-title">From financial information to evidence.</h1>
+        <h1 id="hero-title">Test your market ideas.<br /><span>Trust the evidence.</span></h1>
         <p className={styles.lead}>
-          Discover a market event, investigate a signal, test it against historical data, and track hypothetical outcomes.
-          Undertow puts the research workflow in one place.
+          Explore filings, test a hypothesis against unseen historical data, and understand the risks before drawing a conclusion.
         </p>
         <div className={styles.actions}>
-          <Link href="/onboarding" className={styles.primary}>Get started</Link>
-          <Link href="/signal-studio" className={styles.secondary}>Start a research experiment</Link>
-          <Link href="/signals" className={styles.secondary}>Discover live events</Link>
+          <Link href="/onboarding" className={styles.primary}>Start guided experiment <span aria-hidden="true">→</span></Link>
+          <Link href="/signal-studio" className={styles.secondary}>Open Signal Studio</Link>
         </div>
-        <p className={styles.notAdvice}>
-          General information about public filings and historical statistics only. Not investment advice. Simulated results are hypothetical.
-        </p>
+        <div className={styles.trustLine}><span>Local by default</span><span>No paid AI required</span><span>Research only — no orders</span></div>
       </section>
 
       <section className={styles.section} aria-labelledby="workflow">
         <div className={styles.sectionHead}>
-          <h2 id="workflow">Your research workflow</h2>
-          <p className="muted">Start at any stage. Each step has the relevant tools.</p>
+          <h2 id="workflow">One workspace. Four stages.</h2>
+          <p className="muted">Choose a stage to explore the tools.</p>
         </div>
         <nav className={styles.quick} aria-label="Research stages">
           {STAGES.map((stage, i) => (
             <Link key={stage.id} href={stage.href}>
-              <span className={styles.kicker}>STEP 0{i + 1}</span>
-              <strong>{stage.label}</strong>
-              <span>{stage.description}</span>
+              <WorkflowIllustration stage={stage.id} />
+              <div className={styles.stageBody}><span className={styles.kicker}>0{i + 1}</span><strong>{stage.label} <span aria-hidden="true">↗</span></strong><span>{stage.description}</span></div>
             </Link>
           ))}
         </nav>
       </section>
 
+      <p className={styles.notAdvice}>The illustrations describe the workflow; they are not market results. Simulations are hypothetical, not investment advice.</p>
       <details className={styles.evidence}>
         <summary>Published evidence and working paper</summary>
         <KeyFindings findings={findings} />

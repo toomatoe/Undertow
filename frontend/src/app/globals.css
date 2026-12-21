@@ -1,16 +1,16 @@
 :root {
-  --bg: #0b0e13;
-  --panel: #12161d;
-  --panel-2: #181d26;
-  --border: #232a35;
+  --bg: #0d0f12;
+  --panel: #15181c;
+  --panel-2: #1c2026;
+  --border: #2c3138;
   --text: #e6e9ef;
-  --muted: #8a93a3;
+  --muted: #a5aab4;
   --accent: #4f9cff;
   --pos: #22c55e;
   --neg: #ef4444;
   --neu: #a1a1aa;
   --warn: #f59e0b;
-  --radius: 8px;
+  --radius: 12px;
 }
 
 @media (prefers-color-scheme: light) {
@@ -2002,3 +2002,24 @@ main {
 }
 
 .sandbox-banner {background: var(--panel-2); color: var(--warn); padding: 8px 16px; text-align: center; font-weight: 600; font-size: 12px; border-bottom: 1px solid var(--border)}
+
+.workflow-nav {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);padding-inline:clamp(18px,4vw,54px);background:var(--bg)}
+.workflow-nav .brand {font-size:19px;letter-spacing:-.05em;justify-self:start}
+.workflow-nav .workflow-primary {gap:6px;justify-self:center}
+.workflow-nav .workflow-primary .tab {border-radius:999px;padding:6px 14px}
+.workflow-nav .workflow-primary .tab.active {background:var(--panel-2)}
+.workflow-utilities {display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.workflow-tools {margin-left:0}
+.workflow-account {border:1px solid var(--border);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;white-space:nowrap}
+.workflow-account:hover,.workflow-account[aria-current="page"] {background:var(--panel-2);border-color:var(--accent)}
+.workflow-secondary {padding-inline:clamp(18px,4vw,54px);background:var(--bg);gap:8px}
+.stage-link {border-radius:999px}
+@media(max-width:760px) {
+ .workflow-nav {grid-template-columns:auto minmax(0,1fr);height:94px;gap:0 8px;padding-inline:12px;grid-template-rows:48px 46px}
+ .workflow-nav .workflow-primary {grid-row:2;grid-column:1 / -1;justify-self:stretch;justify-content:space-between;overflow-x:auto;gap:2px}
+ .workflow-nav .workflow-primary .tab {padding:8px 12px;white-space:nowrap}
+ .workflow-utilities {grid-row:1;grid-column:2}
+ .toolbar {top:94px}
+ .workflow-secondary {padding-inline:12px}
+}
+@media(max-width:360px) {.workflow-nav .workflow-primary .tab {padding:8px 7px;font-size:12px}}

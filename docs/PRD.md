@@ -84,3 +84,5 @@ Keep FastAPI/Python, Next.js, PostgreSQL and local Docker. Make pure domain logi
 - Sandbox empty views explicitly state that live ingestion is disabled and offer the fictional research workflow. Never invent live signals.
 - Signal Studio and onboarding show signed zero-baseline charts for unseen event-level excess returns, including assumed costs. The results are visible immediately after the study; no portfolio curve is inferred from event averages.
 - Long research jobs expose their observed stage, elapsed time, indeterminate progress and lost-connection state; never invent a completion percentage. Historical backtests show real report equity and drawdown when available.
+
+- Apply the visual direction in [UI design notes](UI_DESIGN.md): one prominent entry point, four illustrated workflow cards, accessible navigation and a visible local account entry.
