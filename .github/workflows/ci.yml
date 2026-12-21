@@ -53,6 +53,8 @@ jobs:
         run: npx tsc --noEmit
       - name: Feed regression tests
         run: npm test
+      - name: Agent memory regression tests
+        run: node --test ../scripts/research-memory.test.mjs
       - name: Lint
         run: npm run lint
       - name: Build
