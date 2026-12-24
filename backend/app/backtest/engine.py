@@ -145,7 +145,11 @@ def simulate(
         if i is None:
             skip(ev, "no_trading_after_filing")
             continue
-        entries.setdefault(series.dates[i], []).append((ev, series, i))
+        entry_date = series.dates[i]
+        if _index_on(bench, entry_date) is None:
+            skip(ev, "missing_benchmark_session")
+            continue
+        entries.setdefault(entry_date, []).append((ev, series, i))
 
     calendar = [d for d in bench.dates if start <= d]
     cash = cfg.capital

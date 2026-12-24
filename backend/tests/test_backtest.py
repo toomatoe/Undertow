@@ -168,3 +168,17 @@ def test_deflated_sharpe_gate_describes_confidence_not_profit_probability():
     assert "confidence statistic" in gate["why"]
     assert "14 configurations" in gate["why"]
     assert "not a probability of profit" in gate["why"]
+
+
+def test_missing_benchmark_entry_session_is_counted_as_skipped():
+    benchmark_days = [d for d in DAYS if d != DAYS[5]]
+    benchmark = PriceSeries("IWM", benchmark_days, [100.0] * len(benchmark_days))
+    prices = {"X": series([10.0] * 90), "Y": series([10.0] * 90)}
+    events = [event(5, "X"), event(6, "Y")]
+    for hedge in (False, True):
+        res = simulate(events, prices, benchmark, CLEAN.with_(hedge=hedge, hold_days=10), DAYS[0], DAYS[60])
+        assert res.signals == 2
+        assert [s["reason"] for s in res.skipped] == ["missing_benchmark_session"]
+        assert res.skipped[0]["ticker"] == "X"
+        assert [trade["ticker"] for trade in res.trades] == ["Y"]
+        assert res.signals == len(res.trades) + len(res.skipped)
