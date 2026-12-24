@@ -18,6 +18,7 @@ export const EXIT_LABELS: Record<string, string> = {
 export const SKIP_LABELS: Record<string, string> = {
   no_price_data: "No price data (often delisted names)",
   no_trading_after_filing: "No trading after the filing",
+  missing_benchmark_session: "No benchmark price on the planned entry date",
   already_short: "Already short this stock",
   max_positions: "Too many open positions",
   below_price_floor: "Price under the floor",
