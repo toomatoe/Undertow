@@ -1,0 +1,59 @@
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.jump a {
+  color: var(--text);
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 13px;
+  text-decoration: none;
+}
+.jump a:hover, .jump a:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.anchor { scroll-margin-top: 112px; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.stat {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.stat strong { font-size: 23px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; color: var(--muted); }
+.coverageGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.coverageCard { border: 1px solid var(--border); padding: 14px; border-radius: 8px; min-width: 0; }
+.coverageCard h3 { margin: 0 0 8px; }
+.coverageCard dl { margin: 8px 0 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; font-size: 13px; }
+.coverageCard dd { margin: 0; font-variant-numeric: tabular-nums; }
+.warning { border-left: 3px solid var(--warn); padding: 9px 12px; background: color-mix(in srgb, var(--warn) 7%, var(--panel)); border-radius: 4px; }
+.gateList { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 0; margin: 0; list-style: none; }
+.gateCard { border: 1px solid var(--border); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.gateCard h3 { overflow-wrap: anywhere; }
+.gateTop { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.gateValues { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; font-size: 13px; }
+.gateValues dt { font-size: 11px; color: var(--muted); }
+.gateValues dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+@media (max-width: 650px) {
+  .coverageGrid, .gateList { grid-template-columns: minmax(0, 1fr); }
+  .summary { gap: 6px; }
+  .stat { padding: 8px; }
+  .stat strong { font-size: 18px; }
+}
