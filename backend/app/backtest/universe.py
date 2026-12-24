@@ -62,7 +62,12 @@ def build_universe(
     floats = fetch_frame(period.float_year, data_dir, user_agent, max_age=float("inf"))
     ciks = sorted(cik for cik, rec in floats.items() if 0 < rec.public_float < max_float)
     cache_dir = os.path.join(data_dir, "submissions")
-    coverage = {"companies_in_size_range": len(ciks), "not_operating": 0, "no_ticker": 0, "companies_with_offerings": 0}
+    coverage = {
+        "companies_in_size_range": len(ciks), "not_operating": 0, "no_ticker": 0,
+        "companies_with_offerings": 0, "issuer_submissions_available": 0,
+        "issuer_submissions_unavailable": 0, "issuers_with_missing_pages": 0,
+        "submission_pages_unavailable": 0,
+    }
     events: list[OfferingEvent] = []
     for i, cik in enumerate(ciks):
         cache = os.path.join(cache_dir, f"{cik}.json")
@@ -72,12 +77,20 @@ def build_universe(
         if i and i % 250 == 0:
             log.info("%s: scanned %d/%d companies, %d offerings so far", period.key, i, len(ciks), len(events))
         if sub is None:
+            coverage["issuer_submissions_unavailable"] += 1
             continue
+        coverage["issuer_submissions_available"] += 1
         if sub.get("entityType") != "operating" or str(sub.get("sic")) in EXCLUDED_SIC:
             coverage["not_operating"] += 1
             continue
         found = []
-        for row in filings_table(sub, user_agent, window_start=period.start, cache_dir=cache_dir):
+        missing_pages: list[str] = []
+        rows = filings_table(sub, user_agent, window_start=period.start, cache_dir=cache_dir,
+                             missing_pages=missing_pages)
+        if missing_pages:
+            coverage["issuers_with_missing_pages"] += 1
+            coverage["submission_pages_unavailable"] += len(missing_pages)
+        for row in rows:
             if row["form"] not in OFFERING_FORMS:
                 continue
             accepted = datetime.fromisoformat(row["accepted"].replace("Z", "+00:00")).astimezone(ET)

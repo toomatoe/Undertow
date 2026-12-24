@@ -322,6 +322,32 @@ def readiness(report: dict, coverage: dict) -> list[dict]:
     priced = sum(p["metrics"]["signals"] - p["metrics"]["skipped"].get("no_price_data", 0) for p in (a, b))
     total_offerings = sum(c["offerings"] + c.get("offerings_without_ticker", 0) for c in coverage.values())
     trades = a["metrics"]["trades"] + b["metrics"]["trades"]
+    required_counts = (
+        "companies_in_size_range", "issuer_submissions_available", "issuer_submissions_unavailable",
+        "issuers_with_missing_pages", "submission_pages_unavailable",
+    )
+    sec_coverage_known = all(
+        all(type(coverage.get(key, {}).get(field)) is int and coverage[key][field] >= 0
+            for field in required_counts)
+        for key in ("A", "B")
+    )
+    sec_coverage_ok = False
+    sec_coverage_value = "not recorded for both periods"
+    if sec_coverage_known:
+        complete = [
+            c for c in (coverage["A"], coverage["B"])
+            if c["companies_in_size_range"] > 0
+            and c["issuer_submissions_available"] == c["companies_in_size_range"]
+            and not (c["issuer_submissions_unavailable"] or c["issuers_with_missing_pages"]
+                     or c["submission_pages_unavailable"])
+        ]
+        sec_coverage_ok = len(complete) == 2
+        unavailable = sum(coverage[key]["issuer_submissions_unavailable"] for key in ("A", "B"))
+        unavailable_pages = sum(coverage[key]["submission_pages_unavailable"] for key in ("A", "B"))
+        sec_coverage_value = (
+            f"{len(complete)}/2 complete periods; {unavailable} missing issuers, "
+            f"{unavailable_pages} missing pages"
+        )
 
     def gate(name, ok, value, threshold, why, pending=False):
         return {"gate": name, "status": "pending" if pending else ("pass" if ok else "fail"), "value": value, "threshold": threshold, "why": why}
@@ -340,6 +366,9 @@ def readiness(report: dict, coverage: dict) -> list[dict]:
              "Which names happen to be borrowable or recalled is luck; the bad-luck case must still work."),
         gate("Survives limited borrow (A)", half["total_return"] > 0, half["total_return"], "return > 0", "Real borrow availability is unknown; half unborrowable is a plausible case."),
         gate("Enough trades", trades >= 100, trades, ">= 100", "Fewer trades means the result could be a handful of lucky names."),
+        gate("SEC submissions coverage", sec_coverage_ok, sec_coverage_value, "2/2 complete periods",
+             "All candidate issuer submissions and requested historical pages must be available; missing "
+             "coverage can hide unknown offerings. This check does not establish historical security identity."),
         gate("Price-data coverage", total_offerings > 0 and priced / total_offerings >= 0.8,
              round(priced / total_offerings, 3) if total_offerings else 0, ">= 80%",
              "Offerings by companies that later delisted have no prices: survivorship bias."),

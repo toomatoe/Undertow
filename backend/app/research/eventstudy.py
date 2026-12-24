@@ -177,12 +177,13 @@ def get_json(url: str, user_agent: str, cache_path: str | None = None, offline: 
 
 def filings_table(
     sub: dict, user_agent: str, *, window_start: date | None = None, cache_dir: str | None = None,
-    offline: bool = False,
+    offline: bool = False, missing_pages: list[str] | None = None,
 ) -> list[dict]:
     """All filings from a submissions document, including older pages when needed.
 
     Older pages are cached under {cache_dir}/pages/ when cache_dir is given, so offline replays
-    can read them too.
+    can read them too. When supplied, missing_pages records requested pages that
+    could not be fetched, so callers can distinguish partial from complete results.
     """
     window_start = window_start or WINDOW_START
     rows = []
@@ -211,6 +212,8 @@ def filings_table(
                 page = get_json(f"https://data.sec.gov/submissions/{f['name']}", user_agent, cache, offline)
                 if page is not None:
                     add(page)
+                elif missing_pages is not None:
+                    missing_pages.append(f["name"])
     return rows
 
 
