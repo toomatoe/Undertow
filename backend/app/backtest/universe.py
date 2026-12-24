@@ -77,7 +77,7 @@ def build_universe(
             coverage["not_operating"] += 1
             continue
         found = []
-        for row in filings_table(sub, user_agent):
+        for row in filings_table(sub, user_agent, window_start=period.start, cache_dir=cache_dir):
             if row["form"] not in OFFERING_FORMS:
                 continue
             accepted = datetime.fromisoformat(row["accepted"].replace("Z", "+00:00")).astimezone(ET)
