@@ -2,10 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import ResearchRunPanel from "@/components/ResearchRunPanel";
+import EvidencePanel from "./EvidencePanel";
+import styles from "./backtest.module.css";
 
 import BorrowFees from "@/components/backtest/BorrowFees";
 import EquityCharts from "@/components/backtest/EquityCharts";
-import { GateStatus, gateValue, label, PERIOD_TITLES, sharpeWord, Signed, SKIP_LABELS } from "@/components/backtest/parts";
+import { label, PERIOD_TITLES, sharpeWord, Signed, SKIP_LABELS } from "@/components/backtest/parts";
 import TradeLog from "@/components/backtest/TradeLog";
 import Waterfall from "@/components/backtest/Waterfall";
 import Link from "next/link";
@@ -198,6 +200,13 @@ export default function BacktestPage() {
       <p className="muted small">The historical simulation selected 424B4/5 filings by form; it did not verify fixed-price terms. Detailed new filing categories are not evaluated in this report.</p>
       {error && <div role="alert"><p className="error">Couldn&apos;t refresh the report; showing the previous result. {error}</p><button onClick={reload}>Retry loading report</button></div>}
 
+      <nav className={styles.jump} aria-label="Backtest report sections">
+        <span className="muted small">Jump to:</span>
+        <a href="#results">Results</a><a href="#readiness">Readiness &amp; coverage</a>
+        <a href="#charts">Equity &amp; drawdown</a><a href="#costs">Costs</a>
+        <a href="#stress">Stress tests</a><a href="#robustness">Robustness</a><a href="#skipped">Skipped signals</a><a href="#run-log">Run log</a>
+      </nav>
+
       {/* 1. Verdict */}
       <section className={`panel bt-verdict bt-${report.verdict.level}`} aria-live="polite">
         <p className="bt-verdict-kicker">{report.verdict.level === "not_ready" ? "✗ Verdict" : "◐ Verdict"}</p>
@@ -206,7 +215,7 @@ export default function BacktestPage() {
         {A && (
           <ul className="bt-answers">
             <li>
-              <strong>Did it make money in the honest test?</strong> {A.metrics.total_return > 0 ? "Yes" : "No"}:{" "}
+              <strong>Was the out-of-sample return positive?</strong> {A.metrics.total_return > 0 ? "Yes" : "No"}:{" "}
               {formatUsd(A.metrics.start_equity)} became {formatUsd(A.metrics.end_equity)} ({pct(A.metrics.total_return)}) from {A.period.label}.
             </li>
             <li>
@@ -247,8 +256,8 @@ export default function BacktestPage() {
 
 
       {/* 3. Headline tiles */}
-      <section className="panel">
-        <h2>Results at a glance ($100k starting balance)</h2>
+      <section className={`panel ${styles.anchor}`} id="results">
+        <h2>Results at a glance</h2>
         <div className="bt-two">
           {periods.map(([k, p]) => (
             <HeadlineTiles key={k} pkey={k} p={p} />
@@ -260,8 +269,20 @@ export default function BacktestPage() {
         </p>
       </section>
 
+      <EvidencePanel report={report} />
+
+      {/* 4. Equity curves */}
+      <section className={`panel ${styles.anchor}`} id="charts">
+        <h2>Equity and drawdown</h2>
+        <p className="muted small">
+          Weekly simulated account value, both periods on the same scale. The shaded chart below each shows how far the account was
+          below its previous high. Hover for exact values.
+        </p>
+        <EquityCharts periods={periods} />
+      </section>
+
       {/* 3b. Where the edge goes */}
-      <section className="panel">
+      <section className={`panel ${styles.anchor}`} id="costs">
         <h2>Where the edge goes</h2>
         <p className="muted small">
           Start with the raw price drift after a 424B4/5 prospectus filing (the legacy offering proxy), then add one real-world friction at a time until we reach the strategy as
@@ -281,62 +302,17 @@ export default function BacktestPage() {
         <BorrowFees report={report} periods={periods} />
       </section>
 
-      {/* 4. Equity curves */}
-      <section className="panel">
-        <h2>How the account grew</h2>
-        <p className="muted small">
-          Weekly account value starting from $100k, both periods on the same scale. The shaded chart below each shows how far the account was
-          below its previous high. Hover for exact values.
-        </p>
-        <EquityCharts periods={periods} />
-      </section>
-
-      {/* 5. Readiness */}
-      <section className="panel">
-        <h2>Live-trading readiness checklist</h2>
-        <p className="muted small">
-          Research checks come from the backtest. Operational checks stay pending until they are built. Even if every research check
-          passes, the verdict is &quot;paper trade next&quot;, never &quot;ready for real money&quot;.
-        </p>
-        <div className="table-scroll">
-          <table className="data bt-gates">
-            <thead>
-              <tr>
-                <th>Check</th>
-                <th>Status</th>
-                <th>Result</th>
-                <th>Needed</th>
-                <th>Why it matters</th>
-              </tr>
-            </thead>
-            <tbody>
-              {report.readiness.map((g) => (
-                <tr key={g.gate}>
-                  <td>{g.gate}</td>
-                  <td>
-                    <GateStatus status={g.status} />
-                  </td>
-                  <td>{gateValue(g)}</td>
-                  <td>{g.threshold}</td>
-                  <td className="bt-wraptext muted">{g.gate.startsWith("Deflated Sharpe") ? "Model-based confidence statistic for exceeding the multiple-testing Sharpe benchmark; not a probability of profit." : g.why}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
       {/* 6. Live projection */}
       <section className="panel">
-        <h2>If we traded this with real money</h2>
+        <h2>Hypothetical return and capacity scenarios</h2>
         <p className="muted small">Based on: {lp.basis}. These are ranges from resampling the backtest, not promises.</p>
         <div className="tiles">
           <Tile
-            name="Expected yearly return"
+            name="Median resampled yearly return"
             value={<Signed v={r50} fmt={(v) => pct(v)} />}
             hint={`90% range: ${pctOr(r05)} to ${pctOr(r95)}`}
           />
-          <Tile name="Chance of a losing year" value={pctOr(lp.prob_losing_year, 0, false)} hint="From 1,000 resampled histories" />
+          <Tile name="Losing-year share of resamples" value={pctOr(lp.prob_losing_year, 0, false)} hint="From 1,000 resampled histories" />
           <Tile name="Worst month" value={<Signed v={lp.worst_month} fmt={(v) => pct(v)} />} hint="In the out-of-sample test" />
           <Tile name="Max drawdown" value={`-${pctAbs(lp.max_drawdown)}`} hint="Worst fall from a high" />
           <Tile name="Worst-case stress" value={<Signed v={lp.worst_case_stress_cagr} fmt={(v) => pct(v)} />} hint="Yearly return if costs, borrow and timing all go wrong" />
@@ -393,7 +369,7 @@ export default function BacktestPage() {
       </section>
 
       {/* 7. Stress tests */}
-      <section className="panel">
+      <section className={`panel ${styles.anchor}`} id="stress">
         <h2>Stress tests: what if our assumptions are wrong?</h2>
         <p className="muted small">
           Each row changes one assumption (the last changes several at once). Stress rows average 5 random borrow draws. ▲ positive, ▼ negative.
@@ -406,7 +382,7 @@ export default function BacktestPage() {
       </section>
 
       {/* 8. Robustness */}
-      <section className="panel">
+      <section className={`panel ${styles.anchor}`} id="robustness">
         <h2>Robustness: is the result luck?</h2>
 
         <div className="bt-two">
@@ -583,7 +559,7 @@ export default function BacktestPage() {
       <TradeLog periods={report.periods} />
 
       {/* 10. Run log */}
-      <section className="panel">
+      <section className={`panel ${styles.anchor}`} id="run-log">
         <h2>Run log</h2>
         {runs ? (
           <>
@@ -636,7 +612,7 @@ export default function BacktestPage() {
         </ul>
       </section>
 
-      <section className="panel">
+      <section className={`panel ${styles.anchor}`} id="skipped">
         <h2>Skipped signals</h2>
         <p className="muted small">Filings that matched the strategy but weren&apos;t traded, and why.</p>
         <div className="bt-two">
