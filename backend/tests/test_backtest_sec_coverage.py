@@ -11,7 +11,7 @@ def coverage(**overrides):
     return {
         "companies_in_size_range": 100, "issuer_submissions_available": 100,
         "issuer_submissions_unavailable": 0, "issuers_with_missing_pages": 0,
-        "submission_pages_unavailable": 0, "offerings": 100,
+        "submission_pages_unavailable": 0, "offerings": 100, "offerings_without_ticker": 0,
         **overrides,
     }
 
@@ -54,6 +54,7 @@ class TestSecCoverage(unittest.TestCase):
         self.assertEqual(cov["submission_pages_unavailable"], 1)
         self.assertEqual(cov["not_operating"], 1)
         self.assertEqual(cov["offerings"], 1)
+        self.assertEqual(cov["offerings_without_ticker"], 0)
         self.assertEqual(page_fetch.call_count, 1)
         self.assertTrue(page_fetch.call_args.args[0].endswith("/missing.json"))
 
@@ -69,7 +70,7 @@ class TestSecCoverage(unittest.TestCase):
         self.assert_blocks(coverage(issuers_with_missing_pages=1, submission_pages_unavailable=2))
 
     def test_legacy_or_missing_evidence_cannot_pass(self):
-        self.assert_blocks({"offerings": 100})
+        self.assert_blocks({"offerings": 100, "offerings_without_ticker": 0})
         self.assert_blocks(coverage(companies_in_size_range=0, issuer_submissions_available=0))
         self.assert_blocks(coverage(issuer_submissions_available=99))
 
@@ -78,3 +79,51 @@ class TestSecCoverage(unittest.TestCase):
         failed = [g["gate"] for g in gates if g["status"] == "fail"]
         self.assertEqual(failed, ["SEC submissions coverage"])
         self.assertEqual(report.verdict(gates)["level"], "not_ready")
+
+
+def entry_gate(fixture, periods):
+    return next(g for g in report.readiness(fixture, periods)
+                if g["gate"] == "Provisional entry-session coverage")
+
+
+def test_oos_entry_coverage_cannot_be_rescued_by_discovery():
+    fixture = passing_report()
+    periods = {"A": coverage(offerings_without_ticker=30), "B": coverage()}
+    gate = entry_gate(fixture, periods)
+    assert gate["status"] == "fail"
+    assert gate["value"] == "A: 100/130 (76.9%); B: 100/100 (100.0%)"
+    assert report.verdict(report.readiness(fixture, periods))["level"] == "not_ready"
+
+
+def test_all_entry_data_skips_count_but_economic_filters_do_not():
+    fixture = passing_report()
+    fixture["periods"]["A"] = {**fixture["periods"]["A"], "metrics": {**fixture["periods"]["A"]["metrics"]}}
+    fixture["periods"]["A"]["metrics"]["skipped"] = {
+        "no_price_data": 5, "no_trading_after_filing": 8,
+        "missing_benchmark_session": 8, "no_borrow": 25, "illiquid": 15,
+    }
+    periods = {"A": coverage(), "B": coverage()}
+    assert entry_gate(fixture, periods)["value"] == "A: 79/100 (79.0%); B: 100/100 (100.0%)"
+    assert entry_gate(fixture, periods)["status"] == "fail"
+    fixture["periods"]["A"]["metrics"]["skipped"]["missing_benchmark_session"] = 7
+    assert entry_gate(fixture, periods)["status"] == "pass"
+
+
+def test_malformed_unknown_and_inconsistent_counts_fail_closed():
+    fixture = passing_report()
+    for bad in (None, -1, True, "0", 0.0):
+        assert report.entry_session_coverage(fixture["periods"]["A"]["metrics"],
+                                             coverage(offerings_without_ticker=bad)) is None
+    for bad_coverage in ({"offerings": 100}, coverage(offerings=99)):
+        assert entry_gate(fixture, {"A": bad_coverage, "B": coverage()})["status"] == "fail"
+    for bad_skips in (None, [], {"no_price_data": True}, {"no_price_data": -1},
+                      {"no_price_data": 101}, {"illiquid": 99, "no_price_data": 2}):
+        assert report.entry_session_coverage(
+            {**fixture["periods"]["A"]["metrics"], "skipped": bad_skips}, coverage()) is None
+    assert report.entry_session_coverage({"signals": 0, "skipped": {}}, coverage(offerings=0)) is None
+
+
+def test_unrecorded_ticker_identity_not_implied_by_entry_coverage():
+    gate = entry_gate(passing_report(), {"A": coverage(), "B": coverage()})
+    assert gate["status"] == "pass"
+    assert "does not verify historical security identity" in gate["why"]

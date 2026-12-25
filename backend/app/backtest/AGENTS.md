@@ -67,9 +67,9 @@ Each fill pays half of `cost_round_trip × cost_mult` (and `hedge_cost` for the 
 
 | Kind | Gates | Rule |
 |---|---|---|
-| Research | Out-of-sample Sharpe ≥ 0.5 and return > 0 (period A); DSR ≥ 0.95; max drawdown ≤ 30%; worst-case stress Sharpe > 0; 5th-percentile Monte Carlo Sharpe > 0; half-unborrowable return > 0; ≥ 100 trades; price coverage ≥ 80%; fill rate at $100k ≥ 50% | Computed from the backtest. |
+| Research | Out-of-sample Sharpe ≥ 0.5 and return > 0 (period A); DSR ≥ 0.95; max drawdown ≤ 30%; worst-case stress Sharpe > 0; 5th-percentile Monte Carlo Sharpe > 0; half-unborrowable return > 0; ≥ 100 trades; provisional entry-session coverage ≥ 80% in each period; fill rate at $100k ≥ 50% | Computed from the backtest. |
 
-Fresh backtests also require complete SEC submission availability in both periods: count unavailable issuer submissions and requested historical pages separately; a missing/empty period or legacy coverage without these counts fails the research gate. This does not establish point-in-time security identity or price correctness. Archived results are unchanged.
+Fresh backtests also require complete SEC submission availability in both periods: count unavailable issuer submissions and requested historical pages separately; a missing/empty period or legacy coverage without these counts fails the research gate. This does not establish point-in-time security identity or price correctness. The provisional entry-session gate includes all observed offering candidates (including those without tickers), excludes no price, no entry or no benchmark entry session, and fails unknown or inconsistent counts. Economic rejections do not count as data failures. Neither this gate nor the SEC gate verifies security identity or the price path through exit. Archived results are unchanged.
 | Operational | Real borrow data; paper trading ≥ 3 months; risk controls | Always `pending` until built. |
 
 `verdict()` returns `not_ready` if any research gate fails. Otherwise it returns
