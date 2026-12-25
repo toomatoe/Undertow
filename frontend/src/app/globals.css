@@ -1108,9 +1108,15 @@ table.data td.bt-wraptext {
   align-items: center;
 }
 
-.bt-controls select {
-  padding: 3px 8px;
-  font-size: 12px;
+.bt-controls select,
+.bt-controls input[type="search"] {
+  padding: 6px 8px;
+  font-size: 13px;
+  min-width: 0;
+  max-width: 100%;
+}
+.bt-controls input[type="search"] {
+  width: min(100%, 240px);
 }
 
 .bt-pager {
