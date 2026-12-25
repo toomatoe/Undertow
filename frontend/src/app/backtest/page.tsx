@@ -204,7 +204,7 @@ export default function BacktestPage() {
         <span className="muted small">Jump to:</span>
         <a href="#results">Results</a><a href="#readiness">Readiness &amp; coverage</a>
         <a href="#charts">Equity &amp; drawdown</a><a href="#costs">Costs</a>
-        <a href="#stress">Stress tests</a><a href="#robustness">Robustness</a><a href="#skipped">Skipped signals</a><a href="#run-log">Run log</a>
+        <a href="#stress">Stress tests</a><a href="#robustness">Robustness</a><a href="#trades">Trade log</a><a href="#skipped">Skipped signals</a><a href="#run-log">Run log</a>
       </nav>
 
       {/* 1. Verdict */}
@@ -556,7 +556,7 @@ export default function BacktestPage() {
       </section>
 
       {/* 9. Trade log */}
-      <TradeLog periods={report.periods} />
+      <TradeLog periods={report.periods} className={styles.anchor} />
 
       {/* 10. Run log */}
       <section className={`panel ${styles.anchor}`} id="run-log">
