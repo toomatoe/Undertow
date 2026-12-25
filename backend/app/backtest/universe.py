@@ -64,7 +64,7 @@ def build_universe(
     cache_dir = os.path.join(data_dir, "submissions")
     coverage = {
         "companies_in_size_range": len(ciks), "not_operating": 0, "no_ticker": 0,
-        "companies_with_offerings": 0, "issuer_submissions_available": 0,
+        "companies_with_offerings": 0, "offerings_without_ticker": 0, "issuer_submissions_available": 0,
         "issuer_submissions_unavailable": 0, "issuers_with_missing_pages": 0,
         "submission_pages_unavailable": 0,
     }
@@ -101,7 +101,6 @@ def build_universe(
         tickers = sub.get("tickers") or []
         if not tickers:
             coverage["no_ticker"] += 1  # delisted or never listed: no prices available
-            coverage.setdefault("offerings_without_ticker", 0)
             coverage["offerings_without_ticker"] += len(found)
             continue
         coverage["companies_with_offerings"] += 1

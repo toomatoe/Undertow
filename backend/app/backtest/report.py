@@ -313,14 +313,46 @@ def walk_forward(runner: Runner) -> dict:
     }
 
 
+def entry_session_coverage(metrics: dict, coverage: dict) -> tuple[int, int] | None:
+    """Observed offering candidates with a provisional ticker-keyed entry session."""
+    if not isinstance(coverage, dict):
+        return None
+    signals = metrics.get("signals")
+    offerings = coverage.get("offerings")
+    without_ticker = coverage.get("offerings_without_ticker")
+    skipped = metrics.get("skipped")
+    if not all(type(n) is int and n >= 0 for n in (signals, offerings, without_ticker)):
+        return None
+    if signals != offerings or not isinstance(skipped, dict):
+        return None
+    if not all(type(n) is int and n >= 0 for n in skipped.values()) or sum(skipped.values()) > signals:
+        return None
+    total = offerings + without_ticker
+    if total == 0:
+        return None
+    unavailable = sum(skipped.get(reason, 0) for reason in (
+        "no_price_data", "no_trading_after_filing", "missing_benchmark_session",
+    ))
+    return signals - unavailable, total
+
+
 def readiness(report: dict, coverage: dict) -> list[dict]:
     a = report["periods"]["A"]
     b = report["periods"]["B"]
     worst = next(s for s in a["stress"] if s["label"].startswith("Worst case"))
     half = next(s for s in a["stress"] if s["label"].startswith("Half of names"))
     cap100 = next(c for c in a["capacity"] if c["capital"] == 100_000)
-    priced = sum(p["metrics"]["signals"] - p["metrics"]["skipped"].get("no_price_data", 0) for p in (a, b))
-    total_offerings = sum(c["offerings"] + c.get("offerings_without_ticker", 0) for c in coverage.values())
+    entry_coverage = {
+        key: entry_session_coverage(period["metrics"], coverage.get(key, {}))
+        for key, period in (("A", a), ("B", b))
+    }
+    entry_ok = all(counts is not None and counts[0] * 5 >= counts[1] * 4
+                   for counts in entry_coverage.values())
+    entry_value = "; ".join(
+        f"{key}: {counts[0]}/{counts[1]} ({counts[0] / counts[1]:.1%})"
+        if counts is not None else f"{key}: not recorded or incomplete"
+        for key, counts in entry_coverage.items()
+    )
     trades = a["metrics"]["trades"] + b["metrics"]["trades"]
     required_counts = (
         "companies_in_size_range", "issuer_submissions_available", "issuer_submissions_unavailable",
@@ -369,9 +401,10 @@ def readiness(report: dict, coverage: dict) -> list[dict]:
         gate("SEC submissions coverage", sec_coverage_ok, sec_coverage_value, "2/2 complete periods",
              "All candidate issuer submissions and requested historical pages must be available; missing "
              "coverage can hide unknown offerings. This check does not establish historical security identity."),
-        gate("Price-data coverage", total_offerings > 0 and priced / total_offerings >= 0.8,
-             round(priced / total_offerings, 3) if total_offerings else 0, ">= 80%",
-             "Offerings by companies that later delisted have no prices: survivorship bias."),
+        gate("Provisional entry-session coverage", entry_ok, entry_value, ">= 80% in each period",
+             "Observed filings with a ticker-keyed price series and available entry/benchmark session, "
+             "before economic filters. Includes filings without tickers in the denominator; does not "
+             "verify historical security identity, holding-period prices or terminal consideration."),
         gate("Capacity at $100k", cap100["fill_rate"] >= 0.5, cap100["fill_rate"], ">= 50% of signals filled",
              "Liquidity and price filters must leave enough tradable signals."),
         gate("Real borrow data", False, f"{report['borrow_check'].get('days', 0)} day(s) archived", ">= 90 days of IBKR snapshots + broker locates",
