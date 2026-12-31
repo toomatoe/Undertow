@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 
+import { IS_SANDBOX } from "@/components/SandboxEmptyState";
 import type { NewsletterIssueSummary } from "@/lib/api";
 
 import styles from "./ArchiveList.module.css";
@@ -31,11 +32,11 @@ export default function ArchiveList({
   return (
     <nav className="panel nl-archive" aria-label="Newsletter archive">
       <h2>Archive</h2>
-      <button type="button" className={previewActive ? "nl-preview-btn active" : "nl-preview-btn"} onClick={onPreview} disabled={previewLoading}>
+      {!IS_SANDBOX && <button type="button" className={previewActive ? "nl-preview-btn active" : "nl-preview-btn"} onClick={onPreview} disabled={previewLoading}>
         {previewLoading ? "Building preview…" : "Preview this week so far"}
-      </button>
+      </button>}
       {issues.length === 0 ? (
-        <p className="muted small">No issues yet. The first one is built automatically after the first full week (on Monday).</p>
+        <p className="muted small">{IS_SANDBOX ? "No archived issues in this sandbox." : "No issues yet. The first one is built automatically after the first full week (on Monday)."}</p>
       ) : (
         <ul className="nl-archive-list">
           {issues.map((i) => {
