@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { IS_SANDBOX } from "@/components/SandboxEmptyState";
 import SubscribeForm from "@/components/SubscribeForm";
 import NewsletterWorkspace from "@/components/newsletter/NewsletterWorkspace";
 import { getNewsletterIssue, getNewsletterIssues, SITE_URL } from "@/lib/server-api";
@@ -36,14 +37,14 @@ export default async function NewsletterPage() {
           how our forward track record is developing.
         </p>
         <p className="muted small">
-          <strong>Generated automatically every Monday from public SEC/FINRA/Nasdaq data.</strong> Impersonal facts and historical statistics; every
+          <strong>{IS_SANDBOX ? "Archive only in this developer sandbox. Live previews, new issues and subscriptions are disabled." : "Generated automatically every Monday from public SEC/FINRA/Nasdaq data."}</strong> Impersonal facts and historical statistics; every
           Edge Lab, backtest and track-record figure is historical or hypothetical. Not investment advice.
         </p>
       </div>
 
       <NewsletterWorkspace issues={issues} issue={latest?.ok ? latest.data : null} legacyQuery />
 
-      <SubscribeForm />
+      {!IS_SANDBOX && <SubscribeForm />}
     </main>
   );
 }
