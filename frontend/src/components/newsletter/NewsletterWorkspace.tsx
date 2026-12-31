@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { IS_SANDBOX } from "@/components/SandboxEmptyState";
 import { api, type NewsletterIssue, type NewsletterIssueSummary } from "@/lib/api";
 
 import ArchiveList from "./ArchiveList";
@@ -194,10 +195,7 @@ export default function NewsletterWorkspace({
           !error && (
             <div className="panel">
               <h2>No issues yet</h2>
-              <p className="small">
-                Issues are built automatically on Monday for the week that just ended. Use “Preview this week so far” to see what this week&apos;s issue looks
-                like right now.
-              </p>
+              <p className="small">{IS_SANDBOX ? "This sandbox only shows archived issues. New issues and previews are disabled." : "Issues are built automatically on Monday for the week that just ended. Use Preview this week so far to see the current draft."}</p>
             </div>
           )
         )}
